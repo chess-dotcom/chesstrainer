@@ -23194,6 +23194,7 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
       try { ev.prompt(); await ev.userChoice; } catch (e) { /* */ }
       return;
     }
+    if (!pwaIos) { PWA.shut = false; PWA.open = true; pwaScreen(true); return; }
     const head = '<div class="sh-h"><b>Instaliraj na mobitel</b><button class="icon-btn sh-x" data-close aria-label="Zatvori">✕</button></div>';
     openSheet(head + (pwaIos
       ? '<ol class="pwa-ol"><li>Otvori ovu stranicu u <b>Safariju</b>.</li><li>Dodirni <b>Dijeli</b> (kvadrat sa strelicom prema gore).</li><li>Odaberi <b>Dodaj na početni zaslon</b>, pa <b>Dodaj</b>.</li></ol>' +
@@ -23202,8 +23203,18 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
   }
   // link ?instaliraj: odmah veliki gumb za instalaciju
   const pwaLink = () => /[?&]instaliraj\b/.test(location.search);
+  // Android: koraci ovise o pregledniku (u prozoru unutar druge aplikacije opcije za instalaciju uopće nema)
+  function pwaAndroid(chrome) {
+    const ua = navigator.userAgent, li = (a) => '<ol class="pwa-ol">' + a.map((x) => '<li>' + x + '</li>').join('') + '</ol>';
+    const btn = '<a class="btn pri big" href="' + chrome + '">Otvori u Chromeu</a>', copy = '<button class="btn big" type="button" data-copy>Kopiraj link</button>';
+    if (/SamsungBrowser/.test(ua)) return btn + '<p class="pwa-n">Ili ovdje, u Samsung pregledniku:</p>' + li(['Dodirni <b>☰</b> dolje desno.', 'Odaberi <b>Dodaj stranicu na</b> (Add page to).', 'Odaberi <b>Početni zaslon</b>.']);
+    if (/Firefox|OPR\/|EdgA|; wv\)/.test(ua)) return btn + copy + '<p class="pwa-n">Ako gumb ne radi, kopiraj link, otvori Chrome i zalijepi ga gore u adresu.</p>';
+    return btn + copy + '<p class="pwa-n"><b>Nemaš opciju za instalaciju?</b> Link se vjerojatno otvorio unutar druge aplikacije (npr. Claude ili WhatsApp), a tamo je nema.</p>' +
+      li(['Dodirni <b>Kopiraj link</b>.', 'Izađi i otvori <b>Chrome</b> s početnog ekrana (ne anonimnu karticu).', 'Zalijepi link gore u adresu i otvori ga.', 'Pričekaj nekoliko sekundi da se pojavi gumb <b>Instaliraj</b>. Ako ga nema, dodirni <b>⋮</b> pa <b>Instaliraj aplikaciju</b> ili <b>Dodaj na početni zaslon</b>.']) +
+      '<p class="muted small">Ako u izborniku piše „Otvori Šah trener“, aplikacija je već instalirana.</p>';
+  }
   function pwaScreen(late) {
-    if (!PWA.ok || !pwaLink() || pwaIn() || PWA.shut) return;
+    if (!PWA.ok || !(pwaLink() || PWA.open) || pwaIn() || PWA.shut) return;
     let el = $('#pwaFull');
     if (!el) { el = document.createElement('div'); el.id = 'pwaFull'; el.className = 'pwa-full'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Instalacija'); document.body.appendChild(el); }
     const chrome = 'intent://' + location.host + location.pathname + '?instaliraj#Intent;scheme=https;package=com.android.chrome;end';
@@ -23211,11 +23222,12 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
       : PWA.ev ? '<button class="btn pri big" type="button" data-go>Instaliraj</button>'
       : pwaIos ? '<ol class="pwa-ol"><li>Otvori ovaj link u <b>Safariju</b>.</li><li>Dodirni <b>Dijeli</b> (kvadrat sa strelicom prema gore).</li><li>Odaberi <b>Dodaj na početni zaslon</b>, pa <b>Dodaj</b>.</li></ol><p class="pwa-n">Ako već imaš napredak u Safariju, prvo kopiraj „Kod napretka“ sa stranice Napredak.</p>'
       : !late ? '<p>Pripremam instalaciju…</p>'
-      : /Android/.test(navigator.userAgent) ? '<a class="btn pri big" href="' + chrome + '">Otvori u Chromeu</a><p class="pwa-n">Ako si već u Chromeu: izbornik <b>⋮</b> → <b>Dodaj na početni zaslon</b> → <b>Instaliraj</b>. Ako je aplikacija već instalirana, otvori je s ikone.</p>'
+      : /Android/.test(navigator.userAgent) ? pwaAndroid(chrome)
       : '<p>Otvori ovaj link u Chromeu ili Edgeu. Ako je aplikacija već instalirana, otvori je s ikone.</p>';
     el.innerHTML = '<div><span class="pwa-ic">' + PIECE_SVG.bN + '</span><h2>Šahovski trener</h2><p class="pwa-s">Instaliraš jednom. Nove verzije stižu same.</p>' + how + '<button class="pwa-skip" type="button" data-skip>' + (PWA.done ? 'Zatvori' : 'Nastavi u pregledniku') + '</button></div>';
     const g = $('[data-go]', el); if (g) g.onclick = async () => { await pwaGo(); if (!PWA.done) pwaScreen(true); };
-    $('[data-skip]', el).onclick = () => { PWA.shut = true; el.remove(); };
+    const cp = $('[data-copy]', el); if (cp) cp.onclick = async () => { const u = location.origin + location.pathname + '?instaliraj'; try { await navigator.clipboard.writeText(u); cp.textContent = 'Kopirano ✓'; } catch (e) { window.prompt('Kopiraj link:', u); } };
+    $('[data-skip]', el).onclick = () => { PWA.shut = true; PWA.open = false; el.remove(); };
   }
   function pwaNew() {
     if ($('#pwaNew')) return;
