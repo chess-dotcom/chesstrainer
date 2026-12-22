@@ -69,8 +69,25 @@
 @keyframes dpPulse { 50% { opacity: .3; } }
 @media (max-width: 420px) { .dp-big b { font-size: 20px; } .dp-big { gap: 6px; } .dp-big > div { padding: 8px; } }
 .dp-pill[hidden] { display: none; }
+/* instalacija i nova verzija */
+.pwa-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 14px 0; padding: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.pwa-card b { display: block; font-size: 15.5px; }
+.pwa-card small { color: var(--ink-2); font-size: 13px; }
+.pwa-ic { width: 46px; height: 46px; border-radius: 13px; padding: 6px; background: linear-gradient(145deg, #f3dfbd, #d6b483); }
+.pwa-ic svg { width: 100%; height: 100%; display: block; }
+.pwa-b { display: flex; gap: 8px; }
+@media (max-width: 560px) { .pwa-card { grid-template-columns: auto 1fr; } .pwa-b { grid-column: 1 / -1; } .pwa-b .btn { flex: 1; } }
+.pwa-ol { margin: 8px 0 14px; padding-left: 22px; line-height: 1.6; }
+.pwa-ol li { margin: 6px 0; }
+.pwa-n { margin: 0 0 14px; padding: 11px 13px; border-radius: 12px; background: var(--surface-2); font-size: 14px; line-height: 1.5; }
+.pwa-new { position: fixed; left: 50%; transform: translateX(-50%); top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 360; display: flex; align-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 24px); padding: 6px 6px 6px 16px; border-radius: 99px; background: #111827; color: #fff; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.pwa-new button { min-height: 40px; min-width: 40px; padding: 0 14px; border: 0; border-radius: 99px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+.pwa-new [data-r] { background: #f0b432; color: #1c1108; font-weight: 700; }
 </style>
 <title>Šahovski trener</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -2219,7 +2236,7 @@ body.in-play #v-quiz { gap: 14px; }
 /* cilj i plan otvaranja */
 .ogoal { display: block; font-size: 13.5px; line-height: 1.45; color: var(--ink); padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border-left: 3px solid #b58863; }
 .ocard .obody .ogoal b { color: #b45309; font: inherit; font-weight: 700; display: inline; margin: 0; }
-.goal { display: flex; flex-direction: column; gap: 10px; padding: 14px; margin-bottom: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid #b58863; }
+.sheet .goal { display: flex; flex-direction: column; gap: 10px; padding: 14px; margin-bottom: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid #b58863; }
 .goal-c { margin: 0; font-size: 15.5px; line-height: 1.5; }
 .goal-c b, .goal-r b { font-family: var(--font-display); }
 .goal-r b { display: block; font-size: 14.5px; margin-bottom: 2px; }
@@ -19212,7 +19229,8 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
   // =========================================================
   // Stockfish 10 (asm.js) u web workeru; ako se ne učita, radi naš motor
   // =========================================================
-  const SF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.min.js';
+  // na našoj stranici motor je uz nju (radi i bez interneta), drugdje se učita s CDN-a
+  const SF_URL = /\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? new URL('engine/stockfish.js', location.href).href : 'https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.min.js';
   const SF = { w: null, ready: false, failed: false, q: [], cur: null, waiters: [], initT: 0 };
   // dva načina učitavanja: (A) worker koji učita skriptu s CDN-a, (B) skripta se dohvati i pokrene kao blob
   function sfStart(code) {
@@ -23140,6 +23158,64 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
   const flushNow = () => { persist(); if (CLOUD.on) { clearTimeout(CLOUD.timer); cloudFlush(); } };
   window.addEventListener('pagehide', flushNow);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow(); });
+  // =========================================================
+  // Instalacija na mobitel i rad bez interneta (samo na pravoj stranici, ne u Claude prikazu)
+  // =========================================================
+  const PWA = { ok: !IN_FRAME && 'serviceWorker' in navigator && (/\.github\.io$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)), ev: null };
+  const pwaIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const pwaIn = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const pwaPhone = () => pwaIos || /Android/.test(navigator.userAgent);
+  function pwaPaint() {
+    const m = $('#homeMore');
+    if (!m || !PWA.ok) return;
+    let el = $('#pwaCard'), later = 0;
+    try { later = +localStorage.getItem('sah-pwa-kasnije') || 0; } catch (e) { /* */ }
+    if (pwaIn() || Date.now() < later || !(PWA.ev || pwaPhone())) { if (el) el.remove(); return; }
+    if (el) return;
+    el = document.createElement('section');
+    el.id = 'pwaCard'; el.className = 'pwa-card';
+    el.innerHTML = '<span class="pwa-ic">' + PIECE_SVG.bN + '</span><div><b>Instaliraj na ' + (pwaPhone() ? 'mobitel' : 'računalo') + '</b><small>Ikona na početnom ekranu i rad bez interneta.</small></div>' +
+      '<div class="pwa-b"><button class="btn pri" type="button" data-pwa="da">Instaliraj</button><button class="btn" type="button" data-pwa="ne">Ne sada</button></div>';
+    m.before(el);
+    $('[data-pwa="da"]', el).onclick = pwaGo;
+    $('[data-pwa="ne"]', el).onclick = () => { try { localStorage.setItem('sah-pwa-kasnije', String(Date.now() + 14 * 864e5)); } catch (e) { /* */ } el.remove(); };
+  }
+  async function pwaGo() {
+    if (PWA.ev) {
+      const ev = PWA.ev; PWA.ev = null;
+      try { ev.prompt(); await ev.userChoice; } catch (e) { /* */ }
+      return;
+    }
+    const head = '<div class="sh-h"><b>Instaliraj na mobitel</b><button class="icon-btn sh-x" data-close aria-label="Zatvori">✕</button></div>';
+    openSheet(head + (pwaIos
+      ? '<ol class="pwa-ol"><li>Otvori ovu stranicu u <b>Safariju</b>.</li><li>Dodirni <b>Dijeli</b> (kvadrat sa strelicom prema gore).</li><li>Odaberi <b>Dodaj na početni zaslon</b>, pa <b>Dodaj</b>.</li></ol>' +
+        '<p class="pwa-n"><b>Prije toga spremi napredak.</b> Na iPhoneu instalirana aplikacija kreće od nule. Na stranici Napredak, pod „Spremanje napretka“, kopiraj kod i zalijepi ga u instaliranoj aplikaciji.</p><a class="btn pri" href="#napredak" data-close>Otvori Napredak ▶</a>'
+      : '<ol class="pwa-ol"><li>Otvori ovu stranicu u <b>Chromeu</b>.</li><li>Dodirni izbornik <b>⋮</b> gore desno.</li><li>Odaberi <b>Dodaj na početni zaslon</b>, pa <b>Instaliraj</b>.</li></ol><p class="pwa-n">Tvoj napredak ostaje sačuvan ako instaliraš iz istog preglednika.</p>'));
+  }
+  function pwaNew() {
+    if ($('#pwaNew')) return;
+    const el = document.createElement('div');
+    el.id = 'pwaNew'; el.className = 'pwa-new'; el.setAttribute('role', 'status');
+    el.innerHTML = '<span>Stigla je nova verzija.</span><button type="button" data-r>Osvježi</button><button type="button" data-x aria-label="Zatvori">✕</button>';
+    document.body.appendChild(el);
+    $('[data-r]', el).onclick = () => location.reload();
+    $('[data-x]', el).onclick = () => el.remove();
+  }
+  if (PWA.ok) {
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); PWA.ev = e; pwaPaint(); });
+    window.addEventListener('appinstalled', () => { PWA.ev = null; const el = $('#pwaCard'); if (el) el.remove(); toast('Instalirano. Ikona je na početnom ekranu.'); });
+    window.addEventListener('hashchange', () => setTimeout(pwaPaint, 60));
+    setTimeout(pwaPaint, 300);
+    let last = 0;
+    const check = () => { const c = navigator.serviceWorker.controller; if (c && Date.now() - last > 6e5) { last = Date.now(); c.postMessage('provjeri'); } };
+    navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'nova-verzija') pwaNew(); });
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => { /* radi i bez toga */ });
+      setTimeout(check, 2500);
+      try { if (pwaIn() && navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* */ }
+    });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+  }
   applyTheme();
   checkAch(true);
   route();

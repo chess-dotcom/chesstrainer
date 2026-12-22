@@ -1,0 +1,14 @@
+/* instalacija i nova verzija */
+.pwa-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 14px 0; padding: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.pwa-card b { display: block; font-size: 15.5px; }
+.pwa-card small { color: var(--ink-2); font-size: 13px; }
+.pwa-ic { width: 46px; height: 46px; border-radius: 13px; padding: 6px; background: linear-gradient(145deg, #f3dfbd, #d6b483); }
+.pwa-ic svg { width: 100%; height: 100%; display: block; }
+.pwa-b { display: flex; gap: 8px; }
+@media (max-width: 560px) { .pwa-card { grid-template-columns: auto 1fr; } .pwa-b { grid-column: 1 / -1; } .pwa-b .btn { flex: 1; } }
+.pwa-ol { margin: 8px 0 14px; padding-left: 22px; line-height: 1.6; }
+.pwa-ol li { margin: 6px 0; }
+.pwa-n { margin: 0 0 14px; padding: 11px 13px; border-radius: 12px; background: var(--surface-2); font-size: 14px; line-height: 1.5; }
+.pwa-new { position: fixed; left: 50%; transform: translateX(-50%); top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 360; display: flex; align-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 24px); padding: 6px 6px 6px 16px; border-radius: 99px; background: #111827; color: #fff; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.pwa-new button { min-height: 40px; min-width: 40px; padding: 0 14px; border: 0; border-radius: 99px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+.pwa-new [data-r] { background: #f0b432; color: #1c1108; font-weight: 700; }
