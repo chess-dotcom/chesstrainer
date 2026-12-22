@@ -32,6 +32,23 @@
         '<p class="pwa-n"><b>Prije toga spremi napredak.</b> Na iPhoneu instalirana aplikacija kreće od nule. Na stranici Napredak, pod „Spremanje napretka“, kopiraj kod i zalijepi ga u instaliranoj aplikaciji.</p><a class="btn pri" href="#napredak" data-close>Otvori Napredak ▶</a>'
       : '<ol class="pwa-ol"><li>Otvori ovu stranicu u <b>Chromeu</b>.</li><li>Dodirni izbornik <b>⋮</b> gore desno.</li><li>Odaberi <b>Dodaj na početni zaslon</b>, pa <b>Instaliraj</b>.</li></ol><p class="pwa-n">Tvoj napredak ostaje sačuvan ako instaliraš iz istog preglednika.</p>'));
   }
+  // link ?instaliraj: odmah veliki gumb za instalaciju
+  const pwaLink = () => /[?&]instaliraj\b/.test(location.search);
+  function pwaScreen(late) {
+    if (!PWA.ok || !pwaLink() || pwaIn() || PWA.shut) return;
+    let el = $('#pwaFull');
+    if (!el) { el = document.createElement('div'); el.id = 'pwaFull'; el.className = 'pwa-full'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Instalacija'); document.body.appendChild(el); }
+    const chrome = 'intent://' + location.host + location.pathname + '?instaliraj#Intent;scheme=https;package=com.android.chrome;end';
+    const how = PWA.done ? '<p><b>Instalirano.</b> Otvori je s ikone na početnom ekranu.</p>'
+      : PWA.ev ? '<button class="btn pri big" type="button" data-go>Instaliraj</button>'
+      : pwaIos ? '<ol class="pwa-ol"><li>Otvori ovaj link u <b>Safariju</b>.</li><li>Dodirni <b>Dijeli</b> (kvadrat sa strelicom prema gore).</li><li>Odaberi <b>Dodaj na početni zaslon</b>, pa <b>Dodaj</b>.</li></ol><p class="pwa-n">Ako već imaš napredak u Safariju, prvo kopiraj „Kod napretka“ sa stranice Napredak.</p>'
+      : !late ? '<p>Pripremam instalaciju…</p>'
+      : /Android/.test(navigator.userAgent) ? '<a class="btn pri big" href="' + chrome + '">Otvori u Chromeu</a><p class="pwa-n">Ako si već u Chromeu: izbornik <b>⋮</b> → <b>Dodaj na početni zaslon</b> → <b>Instaliraj</b>. Ako je aplikacija već instalirana, otvori je s ikone.</p>'
+      : '<p>Otvori ovaj link u Chromeu ili Edgeu. Ako je aplikacija već instalirana, otvori je s ikone.</p>';
+    el.innerHTML = '<div><span class="pwa-ic">' + PIECE_SVG.bN + '</span><h2>Šahovski trener</h2><p class="pwa-s">Instaliraš jednom. Nove verzije stižu same.</p>' + how + '<button class="pwa-skip" type="button" data-skip>' + (PWA.done ? 'Zatvori' : 'Nastavi u pregledniku') + '</button></div>';
+    const g = $('[data-go]', el); if (g) g.onclick = async () => { await pwaGo(); if (!PWA.done) pwaScreen(true); };
+    $('[data-skip]', el).onclick = () => { PWA.shut = true; el.remove(); };
+  }
   function pwaNew() {
     if ($('#pwaNew')) return;
     const el = document.createElement('div');
@@ -42,10 +59,11 @@
     $('[data-x]', el).onclick = () => el.remove();
   }
   if (PWA.ok) {
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); PWA.ev = e; pwaPaint(); });
-    window.addEventListener('appinstalled', () => { PWA.ev = null; const el = $('#pwaCard'); if (el) el.remove(); toast('Instalirano. Ikona je na početnom ekranu.'); });
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); PWA.ev = e; pwaPaint(); pwaScreen(true); });
+    window.addEventListener('appinstalled', () => { PWA.ev = null; PWA.done = true; pwaScreen(true); const el = $('#pwaCard'); if (el) el.remove(); toast('Instalirano. Ikona je na početnom ekranu.'); });
     window.addEventListener('hashchange', () => setTimeout(pwaPaint, 60));
     setTimeout(pwaPaint, 300);
+    pwaScreen(false); setTimeout(() => pwaScreen(true), 5000);
     let last = 0;
     const check = () => { const c = navigator.serviceWorker.controller; if (c && Date.now() - last > 6e5) { last = Date.now(); c.postMessage('provjeri'); } };
     navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'nova-verzija') pwaNew(); });

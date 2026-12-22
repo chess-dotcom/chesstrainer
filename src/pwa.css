@@ -1,4 +1,12 @@
 /* instalacija i nova verzija */
+.pwa-full { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; overflow: auto; padding: 24px; background: var(--bg); }
+.pwa-full > div { width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.pwa-full .pwa-ic { width: 104px; height: 104px; border-radius: 26px; padding: 14px; }
+.pwa-full h2, .pwa-full p { margin: 0; }
+.pwa-full .pwa-s { color: var(--ink-2); }
+.pwa-full .btn { width: 100%; justify-content: center; text-decoration: none; }
+.pwa-full .pwa-ol { text-align: left; }
+.pwa-skip { min-height: 44px; border: 0; background: none; color: var(--ink-2); font: inherit; text-decoration: underline; cursor: pointer; }
 .pwa-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 14px 0; padding: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
 .pwa-card b { display: block; font-size: 15.5px; }
 .pwa-card small { color: var(--ink-2); font-size: 13px; }
