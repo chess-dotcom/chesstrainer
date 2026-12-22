@@ -1,0 +1,150 @@
+0|Konj pojačava pritisak na d5: sad ga napadaju i pješak c4 i konj.
+1|Crni ne pušta bijelog na g5. Konj odande napada f7, a lovac bi vezao konja f6.
+2|Konj brani d5 još jednom i crni nastavlja razvoj kraljeva krila.
+3|Dama odmah napada pješaka f5 i podupire e4. Potez je neobičan, pa ga crni treba samo mirno obraniti.
+4|Bijeli rokira i namjerno ostavlja pješaka e4. Ako ga crni uzme, otvara se e-linija prema kralju koji još nije rokirao.
+5|Lovac f1 sad čuva pješaka c4, a d4 je čvrst. Cijena je što lovac c1 ostaje iza svojih pješaka.
+6|Poluslavenska postava: d5 je tvrdo branjen i otvoren je put lovcu f8. Zauzvrat lovac c8 zasad nema izlaz.
+7|Bijeli ne žuri uzeti pješaka d3, nego prvo steže polje d5. Pješaka će poslije uzeti lovcem.
+8|Kralj odlazi na sigurno prije borbe u centru. Top na f1 čuva i osjetljivo polje f2.
+9|Protuudar! Umjesto da uzme na b4, crni pješakom napada lovca c4.
+10|Bijeli uzima lovca c5, jer će i crni uzeti njegovog na c4.
+11|Crni vraća figuru. Materijal je jednak, ali obje strane imaju udvojene pješake na c-liniji.
+12|Konj se razvija i čuva e4. Sljedeći cilj bijelog je slabi pješak c4.
+13|Konj čuva d4 i e5, polja na koja će crni udariti sa ...e5 ili ...c5.
+14|Crni ne uzima ponuđenog pješaka e4, nego razvija lovca i gleda prema f2.
+15|Pješak čuva e4, koji je konj f6 napao, i pušta van lovca c1.
+16|Konj čuva centar i sprema e5. Bijeli je korak bliže rokadi.
+17|Kralj se miče s dijagonale lovca a5, pa pješak c3 više nije vezan. Sad d4 dolazi punom snagom.
+18|Bečki gambit: bijeli udara na e5 i želi otvoriti f-liniju za topa.
+19|Bijeli mirno razvija konja i još ne pokazuje hoće li igrati d4 ili g3.
+20|Bijeli brani lovca pješakom h. Ako crni uzme na g5, otvara se h-linija za topa h1.
+21|Konj čuva e4, a pješak c ostaje slobodan za c3. S konjem na c3 to ne bi išlo.
+22|Crni gradi mali centar i zatvara dijagonalu lovcu koji želi na c4 prema f7.
+23|Konj pritišće d4. Lovac će na g7 potez kasnije.
+24|Konj napada pješaka e4 i pušta crnog da brzo rokira.
+25|Mirniji put od Be3: lovac čuva konja c3, ali manje pritišće centar.
+26|Crni odmah tjera konja d4. Cijena je rupa na d5 koju pješak više ne može braniti.
+27|Lovac vezuje konja f6 za damu, pa konj slabije čuva d5.
+28|Čvrst mali centar s pješacima d6 i e6: bijeli konj ne može na d5 ni na f5.
+29|Konj čuva e4 i gleda prema d5, najboljem polju za konja u ovoj postavi.
+30|Konj pritišće d4 i priprema ...e5. Mana je što stoji ispred pješaka c, pa ...c5 više ne ide.
+31|Konj sprema e4 i gleda prema b5, odakle bi zajedno s lovcem f4 napao c7.
+32|Crni prihvaća gambit. Ima pješaka više, ali je bijeli dobio jači centar.
+33|Crni mijenja pješaka u centru da oslobodi prostor lovcu c8.
+34|Konj uzima natrag i stoji u centru. Crni ga sad može napasti s ...Bf5 ili ...Nf6.
+35|Lovac pritišće konja f6. Želi ga zamijeniti i crnom pokvariti pješake.
+36|Drugi konj čuva prvog. Nakon Bxf6 crni uzima konjem i pješaci ostaju zdravi.
+37|Mirna talijanska: e4 je čvrst, a lovac c1 dobiva put van.
+38|Lovac napada konja c3, koji čuva pješaka e4.
+39|Dama odmah napada g7, jer je lovac f8 otišao i više ga ne čuva.
+40|Skroman razvoj: bijeli samo želi brzo rokirati i sačuvati jak centar.
+41|Lovac staje na dugu dijagonalu i pritišće d4 izdaleka.
+42|Konj čuva d4 i ne da crnom lako igrati ...e5.
+43|Crni zauzima centar i nudi zamjenu pješaka na c4.
+44|Bijeli sprema lovca na g2. Odande će pritiskati d5 i cijelu dugu dijagonalu.
+45|Konj se razvija i čuva d4. Bijeli je dao pješaka, zato svaki potez mora donijeti novu figuru u igru.
+46|Konj čuva c5 i podupire ...e5. Mana je što zatvara lovca c8.
+47|Konj čuva d4 i sprečava lagano ...e5.
+48|Lovac oslobađa g8 i f8 za rokadu. Crni gradi čvrstu nizozemsku postavu.
+49|Crni uzima da ne izgubi pješaka d4 i time predaje prostor.
+50|Bijeli uzima prema centru i otvara d-liniju. Dame se odmah mogu zamijeniti.
+51|Crni nudi pješaka. Ako bijeli uzme c6, konj uzima natrag i crni ima brži razvoj.
+52|Crni sprema lovca na g7, da pritišće d4 s duge dijagonale.
+53|Udarac na d4 dok je konj c3 vezan. Crni želi rastaviti bijeli centar.
+54|Konj pritišće d4 i konja na njemu. Poslije može na e5 pa c4.
+55|Pješak čuva e5 i otvara lovca c8.
+56|Bijeli priprema d4 i daje lovcu c4 sklonište na c2 ako ga crni napadne.
+57|Pješak čuva e5 i otvara put lovcu c8, koji često ide na g4.
+58|Bijeli završava razvoj kraljeva krila. Nema žurbe jer je centar čvrst.
+59|Konj se razvija i čuva e4, ali više ne može brzo igrati c3 i d4.
+60|Crni učvršćuje d5 i otvara lovca f8. Lovac c8 zato ostaje zatvoren.
+61|Konj čuva d4 i drži polje e5, važnu točku za bijelog u londonskoj postavi.
+62|Pješak čuva d4 i otvara put lovcu f1. Lovac f4 je već vani, pa ga e3 ne zatvara.
+63|Oštar udarac: bijeli nudi pješaka da otvori centar dok crni još nije razvijen.
+64|Oprezan potez: lovac na d7 ne smeta nikome, ali ni ne pritišće bijelog.
+65|Konj čuva d4 i kontrolira e5.
+66|Crni čvrsto čuva e5 i pušta van lovca c8. Pješaka više drži dok bijeli gradi centar.
+67|Glavna ideja Evansova gambita: bijeli za pješaka dobiva cijeli centar i otvorene linije.
+68|Lovac gleda ravno prema f7. To je najvažnija bijela figura u napadu.
+69|Lovac staje prema e6 i f7. Žrtva na e6 kasnije je stalna prijetnja.
+70|Crni ne pušta bijelog pješaka na e5 i čuva centar.
+71|Konj se razvija i sprema udarac e5.
+72|Crni mijenja konja za lovca i dobiva par lovaca, ali otvara bijelom h-liniju.
+73|Pješak uzima natrag i top h1 odmah gleda niz h-liniju prema h7.
+74|Bijeli razvija i drugu figuru prema rokadi. Čuva d4 i gleda e5.
+75|Kralj odlazi na sigurno. To je važno jer je pješak f5 oslabio dijagonale oko njega.
+76|Obje strane su rokirale. Bijeli će igrati na e4 i d5, a crni na kraljevu krilu.
+77|Crni razvija konja i ne drži pješaka c4 po svaku cijenu.
+78|Konj vraća pješaka i s c4 gleda prema e5.
+79|Crni udara na c4 i ne da bijelom pješaku na e4, što je ideja poteza Qc2.
+80|Crni priprema ...e5 i ne pušta bijelog pješaka na e5.
+81|Kralj odlazi na sigurno prije udara u centar.
+82|Crni mirno razvija lovca i želi samo sigurno rokirati, a pješaka d4 vraća.
+83|Bijeli vraća pješaka i konj stoji jako u sredini ploče.
+84|Konj bježi od pješaka e5, napada ga i zajedno s lovcem c5 gleda prema f2.
+85|Lovac se razvija i čuva c6. Ako bijeli uzme konja, crni uzima lovcem i pješaci ostaju zdravi.
+86|Konj čuva e4 i gleda prema d5.
+87|Bijeli nudi pješaka da otvori centar s napadom na lovca c5.
+88|Crni uzima pješaka lovcem. Bijeli će ga zamijeniti i zadržati par lovaca.
+89|Ovo je greška! Crni ne vidi prijetnju a5, nakon koje lovac b6 nema dobro polje.
+90|Lovac b6 je uhvaćen: pješak a5 ga napada, a na d4 ga čeka c3.
+91|Bijeli mirno sprema lovca na g2, gdje čuva e4 i pojačava kontrolu d5.
+92|Bijeli sprema lovca na g2. Zajedno s konjem c3 i pješakom c4 pritiskat će d5.
+93|Crni ne žuri uzeti lovca g5, nego razvija konja i pritišće d4.
+94|Konj čuva d4 i još jednom brani lovca g5.
+95|Pješak čuva konja e4 i zauzima centar.
+96|Bijeli tjera konja s e4 i sprema vlastiti e4.
+97|Konj pritišće d4 i priprema ...e5.
+98|Konj čuva d4 i sprečava ...e5.
+99|Bijeli se razvija i čeka da vidi kakvu će nizozemsku postavu crni odabrati.
+100|Konj čuva e4 i sprema skok na d5.
+101|Crni istim lovcem igra drugi put i gubi tempo, ali je na c5 aktivniji nego na e7.
+102|Konj čuva e4 i sprema put preko f1 na g3, prema crnom kralju.
+103|Crni udara u centar dok bijeli konj na d2 zatvara put lovcu c1.
+104|Lovac čuva konja c3, jer bi ga ...Bb4 vezao i napao e4.
+105|Top zauzima otvorenu b-liniju i napada pješaka b2.
+106|Lovac se razvija i bori se za d5, glavnu rupu u crnoj postavi.
+107|Lovac izlazi prije e3 da ne ostane zatvoren iza pješaka.
+108|Dama napada b2, koji više nitko ne čuva jer je lovac otišao s c1.
+109|Bijeli sprema lovca na g2, nasuprot crnom lovcu na dugoj dijagonali.
+110|Lovac staje na dugu dijagonalu i pritišće d4.
+111|Konj odlazi s udara pješaka e5 i kontrolira c5 i d4.
+112|Konj se razvija i čuva d4, da se bijeli konj ne vrati.
+113|Pješak kontrolira d5 i f5 i priprema crnom mirno rokiranje.
+114|Bijeli uzima i napada lovca b4. Pješak manje, ali su mu linije otvorene.
+115|Konj bježi s udara i napada pješaka e5.
+116|Konj ide na e7 da ne smeta pješaku f i da može na g6. Čuva i konja c6.
+117|Konj čuva e4 i pojačava kontrolu polja d5.
+118|Lovac se razvija aktivno i ne da crnom lako igrati ...d5 ni ...Ne5.
+119|Konj čuva e4, koji je crni konj napao.
+120|Konj uzima lovca. Bijeli je dao pješaka i zadržao par lovaca.
+121|Crni uzima natrag i ima pješaka više. Bijeli ima dva lovca i brži razvoj.
+122|Lovac vezuje konja f6 za damu i sprema Nd5, koji taj pritisak pojačava.
+123|Crni pita lovca: uzimaš konja ili odlaziš?
+124|Bijeli mijenja lovca za konja da dobije polje d5 za svog konja.
+125|Dama uzima natrag i pješaci ostaju zdravi. Ali na f6 je može napasti konj.
+126|Konj skače na d5, napada damu i prijeti uzeti c7 s napadom na kralja i topa.
+127|Dama se vraća i čuva c7.
+128|Pješak čuva e5 i otvara lovca c8.
+129|Lovac vezuje konja c3 za kralja i pojačava borbu za e4.
+130|Bijeli uzvraća istim: lovac vezuje konja c6 za kralja.
+131|Bijeli uzima pješaka c5. Crni ga može vratiti, ali na to troši vrijeme.
+132|Lovac napada damu, jer je pješak otišao s e2. Crni time ubrzava razvoj.
+133|Konj zaklanja damu od lovca i ujedno se razvija.
+134|Konj pritišće d4 i sprema ...Bf5 ili ...e6.
+135|Crni još jednom čuva d5 i ostavlja mogućnost da uzme na c4 pa ga čuva s ...b5.
+136|Pješak čuva d5 i otvara lovca f8.
+137|Bijeli sprema lovca na g2. Pješaka c4 zasad ostavlja bez obrane, u katalonskom stilu.
+138|Konj čuva konja f6 i priprema damu za a5.
+139|Pješak čuva c4 lovcem i otvara razvoj kraljeva krila.
+140|Dama izlazi iz vezivanja i pritišće konja c3 i lovca g5. To je Cambridge Springs varijanta.
+141|Konj se razvija i napada e4.
+142|Bijeli napada pješaka c4 i otvara lovca c1.
+143|Lovac je ionako izgubljen, pa crni za njega bar uzima pješaka i izvlači bijelog kralja.
+144|Kralj uzima lovca. Bijeli ima figuru više, ali više ne može rokirati.
+145|Kralj čuva g7, ali crni time gubi pravo na rokadu.
+146|Dama se sklanja, a i dalje pritišće g7 i e5.
+147|Bijeli ne da crnom lovcu na b4, gdje bi napao konja c3.
+148|Konj se razvija i sprečava šah damom na h4.
+149|Bijeli zauzima cijeli centar i dopušta ...Qh4+. Kralj će morati na e2, zato je ovo vrlo oštro.

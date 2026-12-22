@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');require('http').createServer((q,s)=>{const u=q.url.split('?')[0];require('fs').readFile('/home/claude/chesstrainer'+u,(e,d)=>{s.writeHead(e?404:200,{'content-type':/html/.test(u)?'text/html':/js$/.test(u)?'text/javascript':'application/octet-stream'});s.end(d)})}).listen(8127);
+let bad=0;const ok=(c,m)=>{if(!c)bad++;console.log(c?'✓':'✗',m)};let id=1;
+const mk=(txt,white,res,n)=>Array.from({length:n},(_,k)=>{id++;const me={username:'TestKid',rating:1000,result:res==='w'?'win':'resigned'},op={username:'o'+k,rating:1000,result:res==='w'?'resigned':'win'};const W=white?me:op,B=white?op:me;const r=W.result==='win'?'1-0':'0-1';
+return{url:'https://www.chess.com/game/live/'+id,pgn:`[White "${W.username}"]\n[Black "${B.username}"]\n[Result "${r}"]\n\n${txt} ${r}`,time_control:'600',end_time:1764000000+id*1000,rated:true,rules:'chess',time_class:'rapid',white:W,black:B}});
+const G=[...mk('1. e4 c6 2. d4 d5 3. e5 h6 4. Nf3 Bg4',false,'l',6),...mk('1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 h6 5. Nxf7 Qe7',false,'l',4),...mk('1. d4 d5 2. Bf4 Nf6 3. e3 g6 4. Qg4 Bxg4',true,'l',3),...mk('1. e4 c6 2. d4 d5 3. a4 dxe4',false,'w',2),...mk('1. a3 e5 2. h3 d5',true,'w',2),...mk('1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 b6 7. f3 Bb7',false,'w',1)];
+(async()=>{const b=await chromium.launch();for(const w of [390,1200]){const c=await b.newContext({viewport:{width:w,height:844},serviceWorkers:'block'});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));
+await p.addInitScript(()=>{if(!localStorage.getItem('sah-trener-igraci'))localStorage.setItem('sah-trener-igraci',JSON.stringify({list:['Test'],cur:'Test'}))});
+await p.route('https://api.chess.com/**',r=>{const u=r.request().url();r.fulfill({contentType:'application/json',body:JSON.stringify(/archives$/.test(u)?{archives:['https://api.chess.com/pub/player/testkid/games/2025/11']}:/2025\/11/.test(u)?{games:G}:{})})});
+await p.goto('http://localhost:8127/index.html#teorija');await p.waitForTimeout(1200);ok(/Poveži chess.com/.test(await p.textContent('#anBody')),'bez računa nudi povezivanje');
+await p.evaluate(()=>location.hash='#chesscom');await p.waitForTimeout(500);await p.fill('#ccUser','TestKid');await p.click('#ccForm button');await p.waitForTimeout(1500);
+const t0=Date.now();await p.click('.dp-cta.th');await p.waitForSelector('.thx-x',{timeout:60000});console.log('ms do rezultata',Date.now()-t0);
+await p.waitForFunction(()=>!/Provjeravam/.test(document.querySelector('#thRows').innerText),null,{timeout:60000});await p.waitForTimeout(500);
+const t=(await p.innerText('#thRows'));console.log(t);
+ok(/3\.\.\.h6/.test(t)&&/6 puta/.test(t),'Caro 3...h6 x6');ok(/4\.\.\.h6/.test(t)&&/4\.\.\.d5/.test(t),'Dva skakača 4...h6 -> d5');ok(/4\.Qg4/.test(t)&&/Greška/.test(t),'London Qg4 greška');ok(!/3\.a4/.test(t),'protivnikov izlazak nije moja greška');
+await p.check('#thAll');await p.waitForTimeout(3000);ok(/6\.\.\.b6/.test(await p.innerText('#thRows')),'pojedinačni');
+await p.click('[data-ths="w"]');await p.waitForTimeout(200);ok(await p.$$eval('.thx-x',x=>x.length)===1,'filter bijeli');await p.click('[data-ths=""]');
+ok(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'bez vodoravnog skrola');await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:'th'+w+'.png',fullPage:true});
+const h=await p.getAttribute('.thx-x .btn.sm','href');await p.click('.thx-x .btn.sm');await p.waitForTimeout(1000);ok(await p.isVisible('#v-trainer'),'link otvara liniju '+h);
+await p.goto('http://localhost:8127/index.html#otvaranja');await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('.ocard').scrollIntoView());await p.screenshot({path:'op'+w+'.png'});ok(!er.length,'bez JS grešaka '+er);await c.close();}
+console.log(bad?'GREŠAKA '+bad:'SVE OK');process.exit()})();

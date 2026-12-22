@@ -91,6 +91,26 @@
 .pwa-new { position: fixed; left: 50%; transform: translateX(-50%); top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 360; display: flex; align-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 24px); padding: 6px 6px 6px 16px; border-radius: 99px; background: #111827; color: #fff; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
 .pwa-new button { min-height: 40px; min-width: 40px; padding: 0 14px; border: 0; border-radius: 99px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
 .pwa-new [data-r] { background: #f0b432; color: #1c1108; font-weight: 700; }
+/* gdje izlaziš iz teorije */
+.lvl-n { margin: 0 0 14px; }
+.thx-ck { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; }
+.thx-ck input { width: 20px; height: 20px; }
+#thRows { display: flex; flex-direction: column; gap: 12px; }
+.thx-x { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 12px; border-radius: 14px; background: var(--surface-2); }
+.thx-mb { width: 112px; } .thx-mb > * { width: 100%; }
+.thx-t { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.thx-t p { margin: 0; font-size: 14.5px; }
+.thx-tag { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--surface); color: var(--ink-2); }
+.thx-x.bad .thx-tag { background: #fee2e2; color: #991b1b; } .thx-x.mid .thx-tag { background: #fef3c7; color: #854d0e; } .thx-x.ok .thx-tag { background: #dcfce7; color: #166534; }
+.thx-mv { font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.thx-x.bad .me, .thx-x.mid .me { color: #c2410c; } .thx-t .rec { color: #15803d; }
+:root[data-theme="dark"] .thx-t .rec { color: #4ade80; } :root[data-theme="dark"] .thx-x .me { color: #fdba74; }
+.thx-b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.thx-b .btn { text-decoration: none; width: auto; }
+.thx-op a { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; font-size: 13.5px; padding: 7px 10px; border-radius: 10px; background: var(--surface-2); color: inherit; text-decoration: none; }
+.thx-op a b { white-space: nowrap; }
+@media (max-width: 420px) { .thx-x { grid-template-columns: 88px 1fr; gap: 10px; padding: 10px; } .thx-mb { width: 88px; } }
+.dp-cta.th { background: linear-gradient(135deg, #14532d, #15803d); }
 </style>
 <title>Šahovski trener</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -3679,6 +3699,131 @@ function axOpened(before, m, after, us) {
   }
   return found;
 }
+var AX_HAND = {"27n7uigtk9n":"Crni uzima i drugi pješak.","1ppd56lp3nd":"Konj uzima i razvija se. Bijeli ima dva pješaka manje, ali brz razvoj.","3sqizlnlr5":"Crni razvija konja.","1jcrlty2i1u":"Bijeli rokira i sprema napad.","1pgc9b3n7rw":"Crni otvara lovca c8.","2bkztztyavt":"Konj brani f7 i napada lovca c4.","1al2i2k76kz":"Konj ipak uzima f7 i napada damu i topa. Isti trik kao protiv 5...Nh6.","1a3yrpydpb7":"Konj uzima natrag.","eu1rhltgc1":"Lovac uzima konja i daje šah.","gvlfv8rf0d":"Kralj uzima lovca i gubi pravo na rokadu.","hq8hq8lkun":"Dama daje šah i napada lovca c5. Vilica!","1fth2185kp4":"Bijeli tjera konja s f6 i zauzima prostor.","2bs4x1uhfx6":"Crni napada lovca c4 i otvara igru u centru.","1o20il9hv83":"Lovac veže konja c6, branitelja pješaka d4.","28az6agdpr5":"Konj skače u centar.","27hmtqcbxkg":"Bijeli vraća pješaka i stoji centralno.","1biuejbws8":"Bijeli rokira i ne brani e4. Ulazi u Max Langeov napad.","1wsx4c9vszl":"Crni brani pješaka d4 lovcem.","1ih8hi0gr5o":"Max Langeov napad. Bijeli tjera konja f6 i otvara igru.","z2h5a04mux":"Bijeli uzima konja.","1vffgykp7dn":"Crni uzima pješaka e4.","3ruqm9xyqj":"Top napada konja e4 po otvorenoj e-liniji.","1o54eatsafo":"Crni brani konja i napada lovca c4.","2bb0fq460qn":"Bijeli uzima pješaka d5. Lovac sad napada konja e4.","2extbnoab43":"Dama uzima lovca.","6uaox23q9e":"Konj napada damu s tempom. Bijeli dovodi nove figure.","ep3bjbtjt6":"Dama se povlači i brani konja e4.","16v7eladtdu":"Crni igra mirno i sprema ...Nf6 i rokadu.","249lm4pvh32":"Bijeli nudi pješaka da otvori igru za svoje figure.","25owihalyr5":"Crni razvija konja i napada e4.","g7v59ook1l":"Bijeli tjera konja i zauzima prostor.","21s8j9fwbrj":"Konj skače u centar.","it9cpupa1u":"Bijeli uzima pješaka i ima jak centar d4-e5.","fwfrj8qmgk":"Crni napada lovca c4.","2qtjzo6axn":"Bijeli rokira. Kralj je na sigurnom, a top f1 ide u igru.","vmteucwlf7":"Crni rokira.","jkod84qf5l":"Top brani e4 i sprema d4. Ovo je tipičan plan u mirnoj Talijanskoj.","21qhm1sve9b":"Bijeli tjera konja s f6 i zauzima prostor.","cbw1up2us4":"Greška! Konj na d5 je slabo branjen, a f7 ostaje bez zaštite.","mnlo54dueo":"Pečena jetra! Konj žrtvuje se na f7 i izvlači crnog kralja.","7hsykz9gh4":"Kralj uzima konja.","12ogmjewo6x":"Dama daje šah i napada konja d5 dvaput. Kralj mora braniti konja.","13s2b7ei7nx":"Kralj mora braniti konja d5 i ide na e6, usred ploče.","go2b7gnuzt":"Konj napada konja d5 treći put. Crni kralj je u velikoj opasnosti.","1j5822ry00w":"Konj brani d5 i prijeti Nxc2+.","1vg4sz3w43j":"Dama ostaje uz kralja i vezuje konja d5. Prijeti d4 i a3.","14ncepfcjo4":"Crni podupire konja d5.","72ap78fiw8":"Bijeli tjera konja b4 s polja odakle prijeti Nxc2+.","12dhzu7ma8h":"Konj se povlači.","24v7h8p5kdk":"Bijeli otvara centar prema kralju na e6. Za figuru ima snažan i dugotrajan napad.","vxk3qm9vwh":"Traxlerov protunapad. Crni ignorira prijetnju na f7 i sam napada f2.","11apud4k1bq":"Lovac uzima pješaka i daje šah. Ovo je sigurniji put od 5.Nxf7.","249g2ztpa15":"Mađarska obrana. Crni mirno brani kralja, ali lovac na e7 je pasivan.","5v5lmngfbp":"Bijeli odmah zauzima centar jer crni ne pritišće d4.","1kcbgjcv87d":"Crni brani pješaka e5.","lv199qmzcl":"Crni nudi pješaka e5 kao mamac. Ovo je zamka!","kc684ucvve":"Najbolje: bijeli mijenja konje. Na 4.Nxe5?? dolazi 4...Qg5! s napadom na g2 i konja.","52g5e1fqz0":"Crni uzima natrag.","l5jqt9zkj7":"Bijeli rokira i sprema c3 da otvori centar.","q87035hjc5":"Bijeli otvara centar dok crni još nije rokirao.","q4bkp3n4sp":"Crni uzima pješaka. Otvaranje centra traži točnu igru.","t5xuk9uxtf":"Bijeli razvija konja i brani e4.","1p622aysfor":"Crni ipak uzima pješaka! Ovo je trik s vilicom: nakon 5.Nxe4 slijedi 5...d5.","jsvnhuvzrz":"Bijeli uzima konja.","28canjngz4v":"Vilica: pješak napada lovca c4 i konja e4. Crni vraća figuru.","okw9nvfq9j":"Bijeli brani konja pješakom.","1dqgq0r3vn1":"Konj se povlači na h3 da ne izgubi vrijeme na e5 i e4.","qzn43b32ng":"Dama napada pješaka c6 i topa a8.","1rbr4xess9m":"Top izlazi na otvorenu b-liniju i bježi s dijagonale.","1zj2adciksl":"Bijeli uzima pješaka c6 i daje šah.","htdd0vwhqn":"Konj uzima lovca. Crni sad ima figuru za pješake, ali dama će uzeti konja.","1boi6kab5fq":"Dama uzima konja i daje šah.","140pd1scfug":"Lovac staje na aktivnu dijagonalu i gađa f2, kao u Talijanskoj.","nidfl5ojfi":"Bijeli mijenja lovce. Jednostavno i čvrsto.","bn8lhhe7wq":"Dama uzima i stoji aktivno.","20x0ixnru2c":"Lovac se razvija na dobru dijagonalu prema h7.","225fgs6sfq":"Crni razvija konja.","1rsvx0rcv9w":"Konj se razvija prije Ngf3 da crni ne bi igrao ...Bg4 ili ...Nh5.","h2eerio5yb":"Crni otvara lovca f8.","b9uhfd0w8f":"Crni sprema lovca na g7.","k5m027n0ww":"Lovac na dugoj dijagonali gađa d4 i b2.","nyzxgrkl1o":"Lovac se razvija na e2, jer na d3 ne bi imao metu kad je crni kralj iza pješaka g6.","369jxr67ox":"Crni rokira.","291pthts6ko":"Bijeli rokira.","1ibcagsf8rv":"Jobava London. Konj ide na c3 i sprema Nb5 ili e4.","uqq308pkco":"Crni otvara lovca f8.","qb3ddnnlkx":"Konj prijeti Nxc7+, vilicu na kralja i topa.","1c2q0og171z":"Konj brani polje c7.","oqss33a4bz":"Crni sprema rokadu.","us1sit9gzt":"Tartakowerova obrana: crni sprema lovca na b7, gdje nije zatvoren pješakom e6.","1g86jujay0y":"Bijeli mijenja u centru.","1135chdjw6x":"Konj uzima i nudi zamjenu lovaca. Svaka zamjena olakšava crnom.","ghahtwr4rx":"Bijeli mijenja lovce.","14bsrkwv6er":"Dama uzima natrag.","14nus5e0cay":"Bijeli mijenja konje.","2a58xoqzprs":"Crni dobiva pješaka d5 i otvorenu dijagonalu za lovca c8.","nksu53y2f5":"Top zauzima c-liniju i pritišće pješaka c7. Bijeli sprema napad manjine.","270eg50unlh":"Lovac se razvija i brani d5.","hozziv9qm":"Crni brani konja f6 i postavlja zamku: pješak d5 izgleda slabo branjen.","1ntgwhw73ls":"Lovac vraća pješaka. Bijeli ima lijep centar i brži razvoj.","1ngi8r051q1":"Bijeli odmah zauzima cijeli centar dok crni pješak stoji na c4.","l7vjgu3lqg":"Tarraschova obrana. Crni odmah napada d4 i pristaje na izoliranog pješaka.","1f300b1pmd2":"Bijeli mijenja i stvara crnom izoliranog pješaka.","262r8b3qk59":"Crni uzima pješakom e.","fgxh65zi9":"Lovac na dugoj dijagonali pritišće izoliranog pješaka d5.","25d7pc6gipr":"Chigorinova obrana. Crni razvija konja ispred pješaka c i pritišće d4.","1fmyfh4dg3b":"Baltička obrana. Crni razvija lovca prije ...e6.","czxr1iumlk":"Konj skače u centar.","1qo8a5s18j0":"Konj se razvija i sprema ...dxc4 i ...b5 ili udar ...e5.","bxyq8wm809":"Lovac se razvija na dobru dijagonalu prema h7.","srx30t7xh2":"Bijeli brani c4 i otvara lovca f1, ali zatvara lovca c1.","1tbax0dtffu":"Lovac izlazi aktivno i veže konja f3. Crni ne čeka ...Bf5.","10oy7vjrexo":"Lovac odmah izlazi, prije ...e6. To je glavna ideja Slavenske.","1ksgmvn3rq7":"Čebanenko. Mali potez s velikom idejom: crni sprema ...b5 i prijeti uzeti c4 i zadržati pješaka.","2dwvb2hth8i":"Bijeli čvrsto brani d4 i otvara lovca f1.","1shplqx61wi":"Gellerov gambit. Bijeli ne vraća pješaka c4, nego gradi veliki centar.","10vsuq5nl7d":"Crni čuva pješaka c4 pješakom b.","1o8u07ajdxw":"Bijeli tjera konja s f6.","si4jnlwugg":"Polu-Slavenska: crni zatvara lovca c8, ali dobiva čvrst centar.","rz58as22o6":"Bijeli uzima natrag jednog pješaka i dobiva pješački centar d4-e4.","zf79p88u6p":"Crni udara u centar da razbije bijele pješake i oslobodi svoje figure.","29mk3ut4hw2":"Bijeli uzima pješaka.","1r1dr5mqo5y":"Konj uzima natrag i stoji u centru.","db62kybhfb":"Ključni potez: lovac s a3 kontrolira f8, pa crni ne može rokirati. Kralj ostaje u centru, a bijeli prijeti Re1+, Qb3 i Bb5.","1qrd7zi9hjz":"Crni uzima i treći pješak. Pohlepno, ali sad ima puno pješaka više.","267a7mwathg":"Bijeli tjera konja c6, branitelja pješaka e5.","16fjfhfvxad":"Konj napada lovca c4.","1ox9qhhhnrt":"Bijeli uzima pješaka e5 i ostavlja lovca. Prijeti Bxf7+.","u022b6a1uz":"Crni brani f7 konjem. Ali ovo je greška!","1gmu164h2gd":"Bijeli brani konja e5 i otvara lovca c1.","1yrtybwdg56":"Crni napada konja e5.","hbbouh6uvf":"Lovac uzima konja h6.","1gu8k6wz3nz":"Crni uzima konja.","1q971xk0rn":"Lovac uzima pješaka g7 i napada topa h8.","1q5s8nrfv81":"Top bježi.","snpqercljv":"Lovac c4 uzima f7 i daje šah. Top g8 je napadnut.","1oqrtirwtxo":"Kralj uzima lovca.","nwk01jwcnx":"Lovac uzima pješaka e5. Bijeli je vratio figure, ima pješake više, a crni kralj je otvoren.","19e0j6uerv7":"Lovac se povlači na d6 i brani pješaka e5. Ali zatvara vlastitog pješaka d7.","1q36q65o2ct":"Crni razvija konja i napada e4.","1x87m39dv9w":"Bijeli rokira. Brz razvoj je glavna naknada za pješaka.","6axe03iw4o":"Crni rokira.","2asxh4vaw5t":"Top brani e4 i sprema napad po e-liniji.","12xo3cvgni2":"Crni prihvaća gambit.","1h5fn0ah6n1":"Konj se vraća kući. Crni je izgubio vrijeme.","1wnv97s5i55":"Lovac veže konja c3.","dbzy0ctcgv":"Crni uzima pješaka e4 trikom s vilicom.","27fnvunq4my":"Dama prijeti Qxf7 mat! Crni se mora braniti.","jzk5o4cyx4":"Konj se vraća, napada lovca c4 i brani f7.","2f527ib5mq2":"Lovac se povlači i ostaje na dijagonali prema f7.","jbdelsa6bg":"Crni razvija konja i napada e4.","4w6m4u9o9t":"Konj napada lovca c4 i želi ga zamijeniti.","14oo2sltrl":"Crni mijenja konja za lovca.","3tg3yyxnpo":"Bijeli uzima pješakom. Pješak c4 kontrolira d5.","1jdjt4bi04e":"Otvorena Španjolska. Crni uzima pješaka e4 i dobiva otvorenu igru.","1su7y7dq4wk":"Crni brani e5 pješakom.","ne9tode3bs":"Klasična obrana. Lovac na aktivnoj dijagonali gađa f2.","4v5p6oyohp":"Schliemann. Crni odmah napada e4, kao bijeli u Kraljevu gambitu.","25obkpzv4q0":"Bijeli sprema lovca na g2, gdje će gađati dugu dijagonalu i polje d5.","s4wbwz0ihz":"Lovac veže konja c3.","6ql4a2jhp0":"Lovac na dugoj dijagonali gađa e4 i b7.","l71nww8jwu":"Bijeli razvija konja i sprema rokadu i d4.","10xvqqgu19x":"Crni razvija konja.","181cnpwdztt":"Crni sprema rokadu.","h3xd4dxhw7":"Bijeli otvara centar i dobiva više prostora.","vb1l99m4in":"Crni uzima.","i9d48yyfih":"Dama uzima i stoji centralno. Bijeli ima više prostora.","16912sxvwrc":"Crni gradi ježa: pješaci d6 i e6 drže polja c5, e5 i d5.","17g0nzgu4z2":"Top pritišće pješaka d6, najslabiju točku crnog ježa.","gr1pg8mho2":"Crni sprema ...b5 i ...Nbd7.","1w8zxepx59p":"Lovac na dugoj dijagonali. Bijeli sprema e4 i Nge2.","j0sexsl1pa":"Crni rokira.","5dwzhqpahr":"Bijeli zauzima centar i ne igra d4. Tako crni nema metu za napad.","w7oee29ptu":"Crni sprema ...e5.","24o6fl02jmy":"Konj se razvija na e2 da pješak f može na f4. Bijeli ne zatvara lovca g2.","23t3h7t57pb":"Crni zauzima centar.","c4pvxscu11":"Bijeli rokira. Sprema d3, f4 ili igru na damskom krilu.","xyljjwqzai":"Crni sprema ...d5.","1wllyyg2fpt":"Crni sprema ...d5.","vso9u80iec":"Crni zauzima centar.","25n73rwpxfq":"Bijeli čvrsto brani c4 i otvara lovca f1.","4y6m89a8vp":"Crni razvija konja.","1j5wu8tjrfk":"Crni otvara lovca f8.","1605lcxbzdy":"Dama kontrolira e4 i sprema dugu rokadu ili napad s g4.","314q57itzy":"Crni rokira.","1p1ty5qov2p":"Bijeli sprema rokadu ili napad s g4.","1n9rjpvk635":"Konj se razvija.","13vqoa2that":"Lovac na dugoj dijagonali.","2bdbxxh892q":"Lovac se razvija i crni sprema rokadu.","1os6o4cnxh":"Bijeli rokira.","5h79e15y83":"Crni rokira.","1pl1l2hb0gx":"Bijeli sprema drugog lovca na b2.","29k02teey6a":"Lovac gađa f7. Bijeli odmah usmjerava figure na slabo polje.","jle2rpoowr":"Crni sprema ...Bh4+, kojim bi bijelog kralja otjerao s e1.","27fx8poyya5":"Lovčev gambit. Lovac odmah gađa f7, a bijeli ne boji se ...Qh4+.","11qw4zrqcz8":"Crni razvija konja i napada e4.","6c0lidxp7b":"Bijeli rokira i sprema topove na d1 i c1. Brz razvoj je glavna naknada za pješaka.","1knqhan5iv7":"Crni razvija konja, ali to je netočno. Sad bijeli ima udar e5!","uv3af6eo5w":"Bijeli tjera konja i otvara d-liniju prema crnoj dami.","pzioh0tk7b":"Crni uzima pješaka.","2g94qfbqqzi":"Bijeli mijenja dame i daje šah. Sad crni kralj ne može rokirati.","1wxpz93shpk":"Konj uzima damu.","14u15vcf2h2":"Konj prijeti Nc7+, vilicu na kralja i topa.","j96sq3sikn":"Crni sprema ...b5 i ...Qc7 i ne da bijelom Nb5.","hhp48qbw5j":"Bijeli rokira.","1gcub5se22e":"Sibirska zamka: na 9.h3?? dolazi 9...Nd4! i bijeli gubi damu ili dobiva mat na h2.","1a59c6q2ekf":"Najbolji potez! Konj napada damu c7, pa crni nema vremena za ...Nd4.","qpt3nmjam4":"Lovac gađa f7, slabo polje crnog. Sprema trik s e5.","1v436qerodx":"Bijeli rokira.","26bu7ie3bzy":"Crni razvija konja.","20xy15r3sqj":"Bijeli zauzima prostor. Pješaci c4 i e4 drže polje d5, a crni teško igra ...d5.","2b68iv6js3c":"Bijeli uzima pješaka d4. Sad ima izoliranog pješaka, ali aktivne figure.","oj4cw2ekfn":"Konj pritišće d4.","1obf2c9bzw0":"Konj brani pješaka d4 i sprema rokadu.","1eyjyl28rga":"Lovac veže konja f3.","p648esxhcg":"Konj napada damu s tempom.","1uuczrcxiq1":"Crni ne uzima, nego napada e4 konjem.","1pqg5gmbdtg":"Konj skače u centar.","25yqes1ayl":"Bijeli uzima pješaka i ima lijep centar.","g9ue62lf35":"Crni napada pješaka e5.","am5acrjruu":"Lovac napada konja d5 i tjera ga s tempom.","29vqij7asgw":"Crni napada pješaka e5.","27i67g8pdeg":"Crni otvara lovca f8 i čvrsto se razvija.","29tw1cb5205":"Crni razvija konja.","1qy7143zgvh":"Crni razvija konja i napada e5.","ec1aazp9re":"Konj se povlači i napada lovca.","237xy1gow1z":"Crni razvija konja i pritišće d4.","2ebn11zwfmo":"Crni napada e4.","14y39k7new2":"Dama uzima natrag i napada d4.","190bagtc56s":"Lovac veže konja f3.","2cu0jxwte4g":"Crni sprema lovca na g7.","1hiujx9lpf6":"Crni mijenja.","1hdqr8eyd2k":"Crni odmah napada e4.","1rdg33zm86r":"Bijeli zatvara centar i zauzima prostor. Lovac g7 sad udara u zid.","8rkc1s89ex":"Konj pritišće d4.","25iirgz3hk7":"Bijeli razvija konja i pritišće pješaka d5.","203ymlbkedx":"Lovac ostaje na dijagonali d8-h4. Bijeli i dalje gleda pješaka e7.","161705gj29y":"Crni napada d4.","1ll4e6xtff5":"Crni napada lovca h4.","21n42vkid31":"Bijeli uzima konja i pušta lovca.","q0v282bweg":"Crni uzima lovca. Obje strane su uzele figuru.","22fitqcp4dc":"Bijeli odmah uzima konja i kvari crnom pješake.","geshjdxwor":"Crni uzima pješakom g. Ima udvojene pješake, ali i par lovaca.","9lqi69gfde":"Bijeli zauzima prostor i zatvara dijagonalu crnog lovca.","8yf4xyym6x":"Dama napada pješaka b2.","1z4q969g9dt":"Dama brani b2. Bijeli ne želi gambit.","12xwh3nlj5c":"Crni kontrolira e4 i otvara lovca f8 prema h6.","20cepglp573":"Bijeli zauzima prostor na damskom krilu.","xoywntkm0s":"Crni sprema lovca na g7 i ne boji se Bxf6.","23j9dccdw32":"Bijeli uzima konja i kvari crnom pješake.","bk1n7b0dju":"Crni uzima pješakom e i otvara lovca f8.","1qlcrerugas":"Bijeli otvara lovca f1 i čvrsto drži d4.","1zl1zo9elz1":"Crni kontrolira e4 i otvara dijagonalu lovca g7.","1eujk4iudxp":"Lovac na dugoj dijagonali gađa d4 i b2.","7s4autzhip":"Lovac se razvija na najbolju dijagonalu i gleda prema h2 i bijelom kralju.","10do77io45i":"Bijeli sprema e4 da odmah napadne pješaka f5.","1zmxrp8w8a5":"Konj se razvija i drži polje e4.","snjpdak9z6":"Lovac napada konja koji brani e4.","b96r9rak8r":"Crni zaustavlja e4 zauvijek. Pješaci d5 i f5 čvrsto drže polje e4.","7iyq5pugdp":"Crni otvara lovca f8. Sad bira između Kamenog zida (...d5) i klasične postave (...d6).","1r2iktny0mp":"Bijeli razvija konja i sprema e4.","knhnvkwfkv":"Dama sprema ...Qg6 ili ...Qh5 za napad na kralja.","rkztgefb4p":"Top podupire e4.","i3dqzldl15":"Dama stoji na g6 i gađa bijelog kralja i polje e4.","1jb5i2tjby4":"Bijeli brani lovca pješakom umjesto da daje šah.","kf67ljk2w6":"Konj se vraća.","28b3jk54890":"Bijeli sprema d4.","q3kkfp544f":"Lovac se povlači da ga ...Na5 ne bi tjerao.","28ddin2rei9":"Crni daje lovcu polje a7, gdje je siguran od d4-d5 i b4.","1tdq1dua0cu":"Konj se povlači na b3. Mirniji potez od 6.Ndb5.","2fyomvtegv8":"Lovac veže konja c3 koji brani e4.","26b9zz8wlml":"Lovac brani e4.","1ez4uajqa38":"Crni udara u centar. Tako se rješava slabog pješaka d6.","140y7d9f1yl":"Bijeli mijenja konje da crni ne dobije tempo.","63f4ss4qjq":"Crni uzima prema centru i otvara b-liniju za topa.","1q9v9sdxanq":"Lovac napada konja koji brani d5.","mf3lnbinqa":"Crni razvija lovca i brani konja.","1fetrqr2ykp":"Bijeli mijenja lovca za konja.","u5brlru8um":"Lovac uzima. Crni ima par lovaca.","22aqlz2988p":"Lovac gađa f7 i polje d5.","1vxfffh7uj5":"Crni rokira.","1skszv6jy2t":"Konj se povlači na e2, odakle ide na g3.","pt3l0xuveo":"Lovac staje na aktivnu dijagonalu i gađa f2.","11v7dnhvd5l":"Konj ide na g3, odakle gleda f5.","2f4xzx9l4mt":"Crni drži e5 i otvara lovca c8.","1qlg1dasilx":"Lovac gađa f7.","2cw2h3zf747":"Crni nudi zamjenu lovaca.","1bsgk65zbif":"Bijeli mijenja.","16tap0l30q9":"Crni uzima pješakom. Otvara f-liniju, a pješak e6 brani d5.","128xto3yint":"Portugalska varijanta. Lovac izlazi i napada damu d1. Pješaka d5 crni će uzeti kasnije.","2373ref6q3s":"Bijeli zatvara dijagonalu i nudi zamjenu lovaca.","sy83knlwxl":"Crni mijenja lovce.","118148kk7wq":"Bijeli brani pješaka d5 pješakom c i želi ga zadržati.","ggg1akdx24":"Islandski gambit. Crni nudi pješaka da otvori linije za lovce.","29finpbg5vh":"Bijeli uzima pješaka.","4y11fie6zj":"Lovac uzima i odmah gađa pješaka c4. Crni ima pješaka manje, ali brz razvoj.","1bjif8f5rek":"Bijeli razvija konja i sprema rokadu.","6bwu9vtdkl":"Konj se razvija i sprema ...Bb4+ ili ...Nb4.","25sf4loq47m":"Dama se vraća kući. Tu je najsigurnija i ne može je više napadati.","risqf9vk7c":"Bijeli zauzima centar i ima prednost u razvoju.","3qhrkhkh2o":"Konj se razvija i kontrolira e4 i d5.","7m5k483hde":"Bijeli razvija konja i sprema Bc4.","1vdkx26rses":"Pješak c6 čuva d5 i b5. Crni gradi strukturu kao u Caro-Kannu.","5u309083vr":"Bijeli razvija konja i ne napada damu. Tako dama ostaje u centru.","tcy8f86t8z":"Lovac odmah izlazi i vezuje konja f3. Crni sprema ...Nc6 i dugu rokadu.","2dmnx7h0kf0":"Bijeli razvezuje konja.","tmcp5ebcib":"Konj se razvija i pritišće d4.","12g21orasyr":"Bijeli zauzima centar.","u0htmory1y":"Crni rokira dugo. Top na d8 odmah pritišće pješaka d4.","247n1434oj8":"Klasični potez: lovac izlazi prije ...e6 i odmah napada konja e4. To je glavna ideja Caro-Kanna: lovac c8 nije zatvoren.","2gny6okywp2":"Konj napada lovca f5 i tjera ga. Bijeli tako dobiva tempo.","2kiuzqmxpr":"Lovac se povlači, ali ostaje na istoj dobroj dijagonali. Na g6 ga štite pješaci h7 i f7.","ifk5zeskvp":"Bijeli prijeti h5, nakon čega lovac g6 ne bi imao kamo. Pješak h usput zauzima prostor na kraljevu krilu.","pppum314tv":"Crni daje lovcu polje h7 za bijeg. Bez toga bi nakon h5 lovac bio zarobljen.","1bpn7kp60gm":"Konj se razvija i sprema Ne5, gdje bi napadao lovca g6 i polje f7.","kxdzor7xdy":"Konj čuva polje e5 i ne da bijelom konju da tamo skoči. Konj na e5 bio bi vrlo neugodan.","1yap3bf8u74":"Pješak tjera lovca s g6 i zauzima prostor. Kasnije steže crnog kralja ako crni rokira kratko.","23r2dgp3hoi":"Lovac se povlači na h7, odakle i dalje gleda dugu dijagonalu b1-h7.","q1odvnh5fi":"Bijeli nudi zamjenu lovaca. Lovac h7 je jedna od najboljih crnih figura, pa ga bijeli želi skinuti s ploče.","232wr3mt9yu":"Crni mijenja. Inače bi bijeli sam uzeo na h7 i crnom pokvario pješake.","lcb810jgp3":"Dama uzima natrag i stoji aktivno. Bijeli sprema Bd2 i dugu rokadu.","1ltljeqyyvu":"Sad kad je lovac c8 vani, crni igra ...e6 i otvara lovca f8. Pješaci c6 i e6 čine vrlo čvrstu strukturu.","xqzlpncgli":"Lovac se razvija i oslobađa prvi red za dugu rokadu.","18reh4axn0f":"Drugi konj se razvija i brani kraljevu krilu. Crni sprema ...Be7 i rokadu.","1asetnjtf15":"Bijeli rokira dugo. Ako crni rokira kratko, kraljevi su na suprotnim krilima i obje strane napadaju.","gmiag9dhis":"Crni razvija lovca i sprema rokadu. Plan je ...O-O, ...c5 ili ...Qc7 i ...O-O-O.","1ft17dcl3l6":"Konj pritišće d4. Crni ne igra ...e6 nego želi aktivnu igru lovcem g4.","1kohgknsliu":"Bijeli brani d4 konjem.","2664ofy4n9b":"Lovac vezuje konja f3 i napada branitelja pješaka d4.","gm3xmo2hje":"Bijeli mijenja u centru.","15oo92f50iw":"Konj uzima i stoji centralno.","1nnsrqx179o":"Karpovljeva varijanta. Konj ide na d7 da bi drugi konj mogao na f6 bez da bijeli pokvari crnom pješake s Nxf6+.","12ypjozbuba":"Oštar potez: konj gađa f7 i polje e6. Pazi: sada ne 5...h6?? zbog 6.Ne6!","9kb21g6hbt":"Crni mirno razvija drugog konja. Ako bijeli uzme na f6, crni uzima konjem d7.","1ysdurwivdc":"Lovac gađa h7 i sprema napad na kraljevu krilu.","2blve3gbavn":"Crni zatvara polje e6 za konja i otvara lovca f8.","264cupide0w":"Drugi konj se razvija. Konj g5 i dalje gleda na f7 i h7.","1iefb8akukb":"Lovac se razvija i pokriva polja oko kralja.","2c0vxab2zs9":"Dama sprema dugu rokadu i pritišće e6.","2aagc70qpyq":"Sada je ...h6 sigurno. Crni tjera konja s g5.","12et4qrmmtq":"Konj se vraća u centar i nudi zamjenu.","1mjnlh49v53":"Crni mijenja konje. Svaka zamjena olakšava crnom, jer ima malo manje prostora.","1l7ehpi2sun":"Dama uzima i stoji centralno.","1xdbywac7d6":"Konj napada damu i brani kraljevu krilu.","2f5tva87juv":"Konj odmah napada konja e4 i nudi zamjenu.","2bz8n3hxuie":"Bijeli uzima i daje šah. Crni mora uzeti pješakom i dobiva udvojene pješake.","1l90ase7cyc":"Crni uzima pješakom e. Tako otvara e-liniju i lovca f8, a pješaci f6 i f7 čuvaju kralja.","wkc1zis4hb":"Bijeli čvrsto drži d4 i daje dami polje c2.","1hi7aabrgv0":"Lovac se razvija na aktivno polje i gleda prema h2.","2eb8wi1sjg3":"Bijeli razvija lovca i gleda prema h7.","21i74epw7oe":"Crni brzo rokira. Kralj je siguran iza pješaka f6, f7, g7 i h7.","7ve20w1fu5":"Dama i lovac zajedno ciljaju na h7. Pazi na mat na h7!","1gp0em06v68":"Fantazija. Bijeli brani e4 pješakom f. Želi veliki centar, ali slabi polja oko svog kralja.","1srpgv0puav":"Crni čvrsto drži d5 i otvara lovca f8. Lovac na b4 bit će jak.","k1zw580aez":"Bijeli brani e4 i razvija konja.","1pgnlocwnqj":"Lovac vezuje konja c3, a konj brani e4. Crni pojačava pritisak na centar.","1afi8y5y9p4":"Lovac se razvija i nudi pješaka d4. Pazi, ovo je zamka!","1dek222ojv9":"Bijeli uzima pješakom.","1ijf82ux0wt":"Važno: prvo lovac na d7! Da crni odmah uzme 7...Nxd4?, nakon 8.Nxd4 Qxd4?? 9.Bb5+ gubi damu.","7xkx8ncn8i":"Bijeli daje pješaka d4. To je Milner-Barryjev gambit.","ugm0aeyfdv":"Sad crni sigurno uzima pješaka, jer lovac d7 zatvara šah Bb5+.","8owcsi1sf1":"Bijeli tjera konja i zatvara centar.","bfcqvrdjot":"Lovac gađa h7 i crnu kraljevu krilu.","1av879gj3sl":"Bijeli podupire d4.","7zdhti182b":"Konj ide na e2 da podupire d4. Polje f3 ostaje za drugog konja.","1w372ge8w16":"Bijeli uzima pješakom.","1ty2id9enap":"Bijeli mirno razvija konja i ne napada odmah g7.","1cig3220e04":"Lovac veže konja f6 za damu i pojačava pritisak na d5.","13bs1tadim0":"Crni razvezuje konja lovcem. Mirno i čvrsto.","10vnnvomdf9":"Bijeli tjera konja.","d1pe9skiw3":"Bijeli mijenja lovce.","2ei7he338kf":"Dama uzima natrag i pazi na polja b4 i e5.","1l6u7u30a5f":"Bijeli čvrsto brani e5 i sprema napad s f5.","12cu8q1tzqn":"Rubinstein. Crni uzima e4 i rješava napetost u centru. Pozicija postaje mirna.","1jp5j6wesv7":"Konj uzima i stoji u centru.","1czf6898p3z":"Konj ide na d7 da drugi konj može na f6 bez da crni dobije udvojene pješake.","pec62vqwmh":"Bijeli razvija konja.","v1p1on9g2u":"Crni nudi zamjenu konja. Svaka zamjena olakšava crnom.","ck694093b8":"Bijeli mijenja i daje šah.","1hu68gyt62f":"Konj uzima natrag i stoji na dobrom polju, odakle brani kralja.","nps91f0gw2":"Crni prvo rokira i sklanja kralja prije nego što bijeli gurne e5.","2fsf96c7shj":"Byrneova varijanta. Lovac pritišće konja f6 i sprema Qd2 i Bh6.","1t6smtz6bve":"Crni sprema ...b5 i ...Qa5. Ne žuri s lovcem g7.","znzsxhd6po":"Dama sprema Bh6 i dugu rokadu.","1k8d4b57fxq":"Crni zauzima prostor i sprema ...b4 da otjera konja c3, branitelja e4.","1t4nmaesikt":"Crni ne žuri s lovcem g7 i odmah sprema ...b5.","n0yy56v8au":"Dama sprema Bh6 i dugu rokadu.","12zltv7mfx0":"Crni zauzima prostor i sprema ...b4.","a7oz0hlqvw":"Crni otvara lovca f8 i sprema rokadu.","1ozzlfjmmit":"Crni uzima pješaka c4 sad kad je lovac već na d3. Bijeli gubi tempo jer lovac opet mora uzeti.","1r2vb97x2lq":"Lovac uzima natrag.","1tt287rlgoz":"Crni tjera lovca i zauzima prostor na damskom krilu. Sprema ...Bb7 i ...c5.","p0i6m1gg78":"Lovac se povlači na d3.","fn6xqqg5gx":"Lovac na dugoj dijagonali gleda centar i polje e4.","12084jgvlfq":"Dama brani pješaka c4 i kontrolira e4.","1fcy1wgltm5":"Crni ipak uzima, jer dama mora potrošiti potez da uzme natrag.","vfg4rfux0j":"Dama kontrolira e5 i sprema ...e5. Tako crni sprječava bijeli plan e4-e5.","1j22p1pa1":"Crni sprema lovca na b7, gdje zajedno s lovcem b4 kontrolira e4.","7zcfylklqg":"Lovac se razvija i brani e4.","nmlsam8226":"Lovac na dugoj dijagonali gađa e4 i g2.","1sz193lry08":"Bijeli razvija konja.","3d0bdyc0pt":"Crni rokira.","1dfrdtmufh5":"Bijeli rokira.","qbujl1hu3w":"Crni rokira.","1aezmvo5r5o":"Konj se razvija na e2 da ne smeta pješaku f.","kosa35jlnx":"Crni sprema ...Ba6 da napadne slabog pješaka c4.","q0w10uxod7":"Bijeli gradi centar i sprema napad s f4 i f5.","qnbpowuxvk":"Konj se povlači prije nego ga otjera e5 i sprema ...f5 da zaustavi bijeli napad.","ahgzr48ail":"Bijeli mirno razvija konja i ne žuri s odlukom.","1roiypiwbzs":"Crni sprema lovca na b7 da kontrolira e4.","9nbwksepsd":"Lovac veže konja f6.","1yixv5i2dvw":"Lovac na dugoj dijagonali gađa e4.","hnz4z7jwq8":"Bijeli sprema e4 i ne mari za lovca b4.","2amg7b5tbcd":"Crni odmah zauzima centar da bijeli ne igra e4.","rxrdsktng":"Bijeli tjera lovca.","1pwn94qpz1w":"Crni mijenja lovca za konja.","1npjypwjynt":"Bijeli uzima pješakom.","28sl3kcoq7x":"Crni napada centar i slabe c-pješake.","1d8vnh34vtf":"Dama napada lovca b4 i brani konja c3.","1w6wgy1c94e":"Crni brani lovca pješakom i napada d4.","1c7avdklody":"Bijeli uzima.","28wd3abbq2j":"Konj se razvija i brani lovca b4.","2ejlrgk9d2r":"Bijeli razvija konja.","17u90jwzrl0":"Konj skače u centar i napada konja c3 i polje f2.","1nnbtl76i93":"Lovac brani konja c3.","1cktrhrum06":"Konj uzima pješaka natrag i napada damu.","28g7yrshg0p":"Dama se povlači.","216eh5ryyuw":"Crni drži polje e4. Crni ima aktivnu poziciju.","287o3x2ayy2":"Konj napada lovca e3. Crni ne da bijelom mirno završiti razvoj.","163ubgcjs5b":"Lovac bježi i napada damu d8.","1n2rtuzjz87":"Crni brani damu pješakom i tjera lovca. Pješak f6 čvrsto drži e5.","1je3l12q9fn":"Bijeli rokira.","fw7owa5mah":"Konj podupire ...e5 i ne zatvara pješaka c.","297evu9jr3e":"Bijeli razvija konja.","yrccwfw99z":"Crni udara u centar.","1t4v0c595iv":"Bijeli zauzima centar.","2c88shtcbv1":"Crni udara sa strane, kao u Benoniju.","1jcvea61a70":"Bijeli rokira dugo i sprema napad na crnog kralja.","dw891a10pp":"Crni mijenja konje da makne bijelog konja iz centra.","5pyw42hr9":"Lovac uzima i stoji na d4, gdje se suprotstavlja zmaju.","2fh5eyuvue6":"Lovac se razvija i sprema ...Qa5 i ...Rfc8.","1i1xp653763":"Bijeli sprema lovca na g2, gdje će čuvati e4.","17z3mev89hf":"Konj se razvija i napada konja d4.","1cze4sixlvb":"Konj se povlači na e2.","1bsn1v7lrqs":"Zmaj: lovac na dugoj dijagonali.","1q5wpl0bdzl":"Crni gradi čvrstu strukturu s pješacima d6 i e6 i sprema ...b5.","fmk4ehmbze":"Bijeli čuva e4 i sprema g4.","8wav9000jh":"Crni odmah kreće na damsko krilo, gdje će biti bijeli kralj.","qo0teo78v8":"Konj napada lovca e3. Crni ne da bijelom mirno igrati f3 i Qd2.","24okpuay6ra":"Bijeli sprema g4 da otjera konja f6.","1y6ajjpj9hx":"Crni tjera konja i zauzima prostor u centru.","oe0jdjc3lv":"Konj se povlači na e2, odakle ide na g3.","mous8itgp7":"Crni zaustavlja g4. Pješak h5 drži polje g4.","1mpox1o4m01":"Bijeli sprema e5 i napad na kraljevu krilu.","1jqr5mdx0y0":"Crni tjera konja i drži polje e5.","49luux0xrw":"Konj se povlači na f3 i napada e5.","1wfegsfhchn":"Konj brani e5.","2bb05kl034n":"Bijeli sprema lovca na g2, gdje će čuvati e4.","sadppf1jdr":"Crni tjera konja i zauzima prostor.","1aanh4epiv3":"Konj se povlači na e2.","1kkyed0k0x7":"Lovac se razvija i sprema rokadu.","rqh18jekr3":"Konj pojačava pritisak na d5: sad ga napadaju i pješak c4 i konj.","wwi9g98i3s":"Crni ne pušta bijelog na g5. Konj odande napada f7, a lovac bi vezao konja f6.","1hm60nkd85g":"Konj brani d5 još jednom i crni nastavlja razvoj kraljeva krila.","271sya1nmgv":"Dama odmah napada pješaka f5 i podupire e4. Potez je neobičan, pa ga crni treba samo mirno obraniti.","shlpproybd":"Bijeli rokira i namjerno ostavlja pješaka e4. Ako ga crni uzme, otvara se e-linija prema kralju koji još nije rokirao.","22m10elydib":"Lovac f1 sad čuva pješaka c4, a d4 je čvrst. Cijena je što lovac c1 ostaje iza svojih pješaka.","7qwidbaekv":"Poluslavenska postava: d5 je tvrdo branjen i otvoren je put lovcu f8. Zauzvrat lovac c8 zasad nema izlaz.","1ys2p7gzdef":"Bijeli ne žuri uzeti pješaka d3, nego prvo steže polje d5. Pješaka će poslije uzeti lovcem.","a2nb1d8edk":"Kralj odlazi na sigurno prije borbe u centru. Top na f1 čuva i osjetljivo polje f2.","oiiyh3j7xh":"Protuudar! Umjesto da uzme na b4, crni pješakom napada lovca c4.","41drfqp2g6":"Bijeli uzima lovca c5, jer će i crni uzeti njegovog na c4.","1xp9k5the95":"Crni vraća figuru. Materijal je jednak, ali obje strane imaju udvojene pješake na c-liniji.","y2p97j9gcg":"Konj se razvija i čuva e4. Sljedeći cilj bijelog je slabi pješak c4.","1d04r70da4q":"Konj čuva d4 i e5, polja na koja će crni udariti sa ...e5 ili ...c5.","1aakyknz7y4":"Crni ne uzima ponuđenog pješaka e4, nego razvija lovca i gleda prema f2.","gge6hu2opt":"Pješak čuva e4, koji je konj f6 napao, i pušta van lovca c1.","rwet1qm6i2":"Konj čuva centar i sprema e5. Bijeli je korak bliže rokadi.","11kqq594uf9":"Kralj se miče s dijagonale lovca a5, pa pješak c3 više nije vezan. Sad d4 dolazi punom snagom.","cllin3vrxm":"Bečki gambit: bijeli udara na e5 i želi otvoriti f-liniju za topa.","1xeiymoy7vm":"Bijeli mirno razvija konja i još ne pokazuje hoće li igrati d4 ili g3.","j0arv49i69":"Bijeli brani lovca pješakom h. Ako crni uzme na g5, otvara se h-linija za topa h1.","1pkuuvcafjb":"Konj čuva e4, a pješak c ostaje slobodan za c3. S konjem na c3 to ne bi išlo.","kdr0n242mz":"Crni gradi mali centar i zatvara dijagonalu lovcu koji želi na c4 prema f7.","1k82nag8vmu":"Konj pritišće d4. Lovac će na g7 potez kasnije.","1lgogrc0h0x":"Konj napada pješaka e4 i pušta crnog da brzo rokira.","yipfqqqwqn":"Mirniji put od Be3: lovac čuva konja c3, ali manje pritišće centar.","li8exu4yzb":"Crni odmah tjera konja d4. Cijena je rupa na d5 koju pješak više ne može braniti.","1rj2mi9i8mq":"Lovac vezuje konja f6 za damu, pa konj slabije čuva d5.","212jmhkf9qp":"Čvrst mali centar s pješacima d6 i e6: bijeli konj ne može na d5 ni na f5.","1qlh610e22t":"Konj čuva e4 i gleda prema d5, najboljem polju za konja u ovoj postavi.","240cdtrcafl":"Konj pritišće d4 i priprema ...e5. Mana je što stoji ispred pješaka c, pa ...c5 više ne ide.","23c95fb34nz":"Konj sprema e4 i gleda prema b5, odakle bi zajedno s lovcem f4 napao c7.","2fdbs1lbe0b":"Crni prihvaća gambit. Ima pješaka više, ali je bijeli dobio jači centar.","1md0tlylxer":"Crni mijenja pješaka u centru da oslobodi prostor lovcu c8.","1bp6yfahuj6":"Konj uzima natrag i stoji u centru. Crni ga sad može napasti s ...Bf5 ili ...Nf6.","1mo4cde83e":"Lovac pritišće konja f6. Želi ga zamijeniti i crnom pokvariti pješake.","k4bt0gyzge":"Drugi konj čuva prvog. Nakon Bxf6 crni uzima konjem i pješaci ostaju zdravi.","1hhx4dlrps8":"Mirna talijanska: e4 je čvrst, a lovac c1 dobiva put van.","i5f7l7rpsw":"Lovac napada konja c3, koji čuva pješaka e4.","1m2a6gc6wa5":"Dama odmah napada g7, jer je lovac f8 otišao i više ga ne čuva.","ox9q5i0lal":"Skroman razvoj: bijeli samo želi brzo rokirati i sačuvati jak centar.","85l2d8f8fr":"Lovac staje na dugu dijagonalu i pritišće d4 izdaleka.","kwsbzgx3ka":"Konj čuva d4 i ne da crnom lako igrati ...e5.","kfaek9qj2y":"Crni zauzima centar i nudi zamjenu pješaka na c4.","ul4k1loo7d":"Bijeli sprema lovca na g2. Odande će pritiskati d5 i cijelu dugu dijagonalu.","1k4stsx7djq":"Konj se razvija i čuva d4. Bijeli je dao pješaka, zato svaki potez mora donijeti novu figuru u igru.","1sa6eqn5ad5":"Konj čuva c5 i podupire ...e5. Mana je što zatvara lovca c8.","1kndspmylby":"Konj čuva d4 i sprečava lagano ...e5.","25zlm7ablcj":"Lovac oslobađa g8 i f8 za rokadu. Crni gradi čvrstu nizozemsku postavu.","2ggwo90c2zk":"Crni uzima da ne izgubi pješaka d4 i time predaje prostor.","qp710fuduk":"Bijeli uzima prema centru i otvara d-liniju. Dame se odmah mogu zamijeniti.","90d7gs8bu":"Crni nudi pješaka. Ako bijeli uzme c6, konj uzima natrag i crni ima brži razvoj.","qiyr8965tv":"Crni sprema lovca na g7, da pritišće d4 s duge dijagonale.","8e3jk5j9e9":"Udarac na d4 dok je konj c3 vezan. Crni želi rastaviti bijeli centar.","h62lcguu7y":"Konj pritišće d4 i konja na njemu. Poslije može na e5 pa c4.","2eheiycjfwx":"Pješak čuva e5 i otvara lovca c8.","2cb4jaaf2mz":"Bijeli priprema d4 i daje lovcu c4 sklonište na c2 ako ga crni napadne.","x4a1lmy4fe":"Pješak čuva e5 i otvara put lovcu c8, koji često ide na g4.","krsxmriugm":"Bijeli završava razvoj kraljeva krila. Nema žurbe jer je centar čvrst.","cv0jltdt9v":"Konj se razvija i čuva e4, ali više ne može brzo igrati c3 i d4.","etndknn3ew":"Crni učvršćuje d5 i otvara lovca f8. Lovac c8 zato ostaje zatvoren.","6tbcf6nm5o":"Konj čuva d4 i drži polje e5, važnu točku za bijelog u londonskoj postavi.","3vldbsezck":"Pješak čuva d4 i otvara put lovcu f1. Lovac f4 je već vani, pa ga e3 ne zatvara.","epl6194c":"Oštar udarac: bijeli nudi pješaka da otvori centar dok crni još nije razvijen.","2cl5vy3c5tt":"Oprezan potez: lovac na d7 ne smeta nikome, ali ni ne pritišće bijelog.","260kj0gchup":"Konj čuva d4 i kontrolira e5.","2e82cpce6fm":"Crni čvrsto čuva e5 i pušta van lovca c8. Pješaka više drži dok bijeli gradi centar.","epqzuxqdql":"Glavna ideja Evansova gambita: bijeli za pješaka dobiva cijeli centar i otvorene linije.","16t9lipraon":"Lovac gleda ravno prema f7. To je najvažnija bijela figura u napadu.","22k20alevab":"Lovac staje prema e6 i f7. Žrtva na e6 kasnije je stalna prijetnja.","5jqvwen06y":"Crni ne pušta bijelog pješaka na e5 i čuva centar.","17z9n3e60gx":"Konj se razvija i sprema udarac e5.","1yv5epez7p8":"Crni mijenja konja za lovca i dobiva par lovaca, ali otvara bijelom h-liniju.","i5rnqv6y11":"Pješak uzima natrag i top h1 odmah gleda niz h-liniju prema h7.","7r5klzhse5":"Bijeli razvija i drugu figuru prema rokadi. Čuva d4 i gleda e5.","6yyglicfwp":"Kralj odlazi na sigurno. To je važno jer je pješak f5 oslabio dijagonale oko njega.","2e73e1w5h2z":"Obje strane su rokirale. Bijeli će igrati na e4 i d5, a crni na kraljevu krilu.","1gfpvbjqcc":"Crni razvija konja i ne drži pješaka c4 po svaku cijenu.","83q384gdm4":"Konj vraća pješaka i s c4 gleda prema e5.","1lxy10hesnc":"Crni udara na c4 i ne da bijelom pješaku na e4, što je ideja poteza Qc2.","2eg8i5g7j1m":"Crni priprema ...e5 i ne pušta bijelog pješaka na e5.","v9vjw2fjl5":"Kralj odlazi na sigurno prije udara u centar.","s9rehllwmo":"Crni mirno razvija lovca i želi samo sigurno rokirati, a pješaka d4 vraća.","6wcpyitrzz":"Bijeli vraća pješaka i konj stoji jako u sredini ploče.","d530k469xz":"Konj bježi od pješaka e5, napada ga i zajedno s lovcem c5 gleda prema f2.","e0b7fmptus":"Lovac se razvija i čuva c6. Ako bijeli uzme konja, crni uzima lovcem i pješaci ostaju zdravi.","10jtgzx07sd":"Konj čuva e4 i gleda prema d5.","1bvfnftortm":"Bijeli nudi pješaka da otvori centar s napadom na lovca c5.","1yx6aqd97et":"Crni uzima pješaka lovcem. Bijeli će ga zamijeniti i zadržati par lovaca.","ue7xs20guy":"Ovo je greška! Crni ne vidi prijetnju a5, nakon koje lovac b6 nema dobro polje.","ofe2gg6rbf":"Lovac b6 je uhvaćen: pješak a5 ga napada, a na d4 ga čeka c3.","1v74q6bchc0":"Bijeli mirno sprema lovca na g2, gdje čuva e4 i pojačava kontrolu d5.","1lcbmn641m7":"Bijeli sprema lovca na g2. Zajedno s konjem c3 i pješakom c4 pritiskat će d5.","150yvt192ve":"Crni ne žuri uzeti lovca g5, nego razvija konja i pritišće d4.","1f4fw713310":"Konj čuva d4 i još jednom brani lovca g5.","xnrlcesdkk":"Pješak čuva konja e4 i zauzima centar.","xarr39jevs":"Bijeli tjera konja s e4 i sprema vlastiti e4.","1nv3qg8e1eo":"Konj pritišće d4 i priprema ...e5.","1dyuhbpyx29":"Konj čuva d4 i sprečava ...e5.","1jrxpw37csh":"Bijeli se razvija i čeka da vidi kakvu će nizozemsku postavu crni odabrati.","4hnwgvdv5c":"Konj čuva e4 i sprema skok na d5.","10eedyyop48":"Crni istim lovcem igra drugi put i gubi tempo, ali je na c5 aktivniji nego na e7.","xobsmo9xl6":"Konj čuva e4 i sprema put preko f1 na g3, prema crnom kralju.","551bv3jxu6":"Crni udara u centar dok bijeli konj na d2 zatvara put lovcu c1.","mhwagnjk70":"Lovac čuva konja c3, jer bi ga ...Bb4 vezao i napao e4.","15ost724k0z":"Top zauzima otvorenu b-liniju i napada pješaka b2.","27nghvvam2q":"Lovac se razvija i bori se za d5, glavnu rupu u crnoj postavi.","1cfktxl74a5":"Lovac izlazi prije e3 da ne ostane zatvoren iza pješaka.","iml5f1bmrh":"Dama napada b2, koji više nitko ne čuva jer je lovac otišao s c1.","164jmb6d2ba":"Bijeli sprema lovca na g2, nasuprot crnom lovcu na dugoj dijagonali.","gk02t2t6jz":"Lovac staje na dugu dijagonalu i pritišće d4.","1ewqi25ldiy":"Konj odlazi s udara pješaka e5 i kontrolira c5 i d4.","28wtbe3784t":"Konj se razvija i čuva d4, da se bijeli konj ne vrati.","97av9wss8d":"Pješak kontrolira d5 i f5 i priprema crnom mirno rokiranje.","a7neeu788y":"Bijeli uzima i napada lovca b4. Pješak manje, ali su mu linije otvorene.","1ydbngfm0v5":"Konj bježi s udara i napada pješaka e5.","2dmks1bqmvh":"Konj ide na e7 da ne smeta pješaku f i da može na g6. Čuva i konja c6.","1j6wl6xx4t5":"Konj čuva e4 i pojačava kontrolu polja d5.","eall73c5f1":"Lovac se razvija aktivno i ne da crnom lako igrati ...d5 ni ...Ne5.","1869awrei50":"Konj čuva e4, koji je crni konj napao.","2a69ypjemi3":"Konj uzima lovca. Bijeli je dao pješaka i zadržao par lovaca.","muzu5gwg9v":"Crni uzima natrag i ima pješaka više. Bijeli ima dva lovca i brži razvoj.","wo0ct9d726":"Lovac vezuje konja f6 za damu i sprema Nd5, koji taj pritisak pojačava.","1fwue3ye0q9":"Crni pita lovca: uzimaš konja ili odlaziš?","btbxfin5tl":"Bijeli mijenja lovca za konja da dobije polje d5 za svog konja.","1akwzpx2t45":"Dama uzima natrag i pješaci ostaju zdravi. Ali na f6 je može napasti konj.","2s339vq4da":"Konj skače na d5, napada damu i prijeti uzeti c7 s napadom na kralja i topa.","14qw5ra7daf":"Dama se vraća i čuva c7.","insl7x391n":"Pješak čuva e5 i otvara lovca c8.","19rkqdswwd8":"Lovac vezuje konja c3 za kralja i pojačava borbu za e4.","14ent697h6w":"Bijeli uzvraća istim: lovac vezuje konja c6 za kralja.","17uo2ub11o":"Bijeli uzima pješaka c5. Crni ga može vratiti, ali na to troši vrijeme.","aqx3ce473n":"Lovac napada damu, jer je pješak otišao s e2. Crni time ubrzava razvoj.","1unm53qo06j":"Konj zaklanja damu od lovca i ujedno se razvija.","xnnkidybmk":"Konj pritišće d4 i sprema ...Bf5 ili ...e6.","2c32dm9k7uh":"Crni još jednom čuva d5 i ostavlja mogućnost da uzme na c4 pa ga čuva s ...b5.","1qtloltad4q":"Pješak čuva d5 i otvara lovca f8.","2c0d97c37a9":"Bijeli sprema lovca na g2. Pješaka c4 zasad ostavlja bez obrane, u katalonskom stilu.","2eq87dpf87s":"Konj čuva konja f6 i priprema damu za a5.","u5bx42li4":"Pješak čuva c4 lovcem i otvara razvoj kraljeva krila.","1lejkawycdf":"Dama izlazi iz vezivanja i pritišće konja c3 i lovca g5. To je Cambridge Springs varijanta.","tndnqyg89b":"Konj se razvija i napada e4.","16d2jc88zdc":"Bijeli napada pješaka c4 i otvara lovca c1.","1foq9s03o2l":"Lovac je ionako izgubljen, pa crni za njega bar uzima pješaka i izvlači bijelog kralja.","1sebtvwyhhx":"Kralj uzima lovca. Bijeli ima figuru više, ali više ne može rokirati.","1zbfyxs4wm1":"Kralj čuva g7, ali crni time gubi pravo na rokadu.","1ohu6mb9wsa":"Dama se sklanja, a i dalje pritišće g7 i e5.","2ejgu35864o":"Bijeli ne da crnom lovcu na b4, gdje bi napao konja c3.","61pgc8jee9":"Konj se razvija i sprečava šah damom na h4.","1qyxwx7q2rh":"Bijeli zauzima cijeli centar i dopušta ...Qh4+. Kralj će morati na e2, zato je ovo vrlo oštro."};
+// Zašto se potez igra: razlozi koji se provjere na ploči (dopuna automatskih objašnjenja)
+function axWhy(before, m, after, info) {
+  var us = before.turn, W = us === 'w', en = W ? 'b' : 'w', t = m.piece.toLowerCase(), out = [], ply = info.ply != null ? info.ply : 20;
+  // polja iz perspektive igrača: za crnog se redovi zrcale, pa ista pravila vrijede za obje strane
+  function ix(n) { var r = 8 - +n[1]; return (W ? r : 7 - r) * 8 + 'abcdefgh'.indexOf(n[0]); }
+  function nm(n) { return sqName(ix(n)); }
+  function own(n) { var p = after.b[ix(n)]; return p && (p === p.toUpperCase()) === W ? p.toLowerCase() : ''; }
+  function opp(n) { var p = after.b[ix(n)]; return p && (p === p.toUpperCase()) !== W ? p.toLowerCase() : ''; }
+  function mine(p) { return p && (p === p.toUpperCase()) === W; }
+  function find(ch) { for (var i = 0; i < 64; i++) if (after.b[i] === ch) return i; return -1; }
+  var rel = function (i) { return 'abcdefgh'[i & 7] + (W ? 8 - (i >> 3) : (i >> 3) + 1); };
+  var T = rel(m.to), F = rel(m.from), sq = sqName(m.to), f = m.to & 7;
+  var OK = find(W ? 'k' : 'K'), MK = find(W ? 'K' : 'k'), okRel = OK >= 0 ? rel(OK) : '', mkRel = MK >= 0 ? rel(MK) : '';
+  var add = function (x) { if (out.length < 3 && out.indexOf(x) < 0) out.push(x); };
+  // odgovor na šah
+  if (inCheck(before)) { add(t === 'k' ? 'Kralj se miče iz šaha.' : AX_NAME[t] + ' staje na put i zaklanja kralja od šaha.'); if (t === 'k') return out; }
+  // napadnuta figura odlazi
+  var hitBy = axAttackers(before, m.from, en), hitMin = hitBy.length ? Math.min.apply(null, hitBy.map(function (x) { return AX_VAL[x]; })) : 99;
+  if (t !== 'p' && t !== 'k' && hitBy.length && (hitMin < AX_VAL[t] || !axAttackers(before, m.from, us).length) && !axAttackers(after, m.to, en).length) add(AX_NAME[t] + (t === 'q' ? ' je bila napadnuta, pa se sklanja' : ' je bio napadnut, pa se sklanja') + ' na sigurno polje ' + sq + '.');
+  // obrana napadnute figure ili pješaka
+  var s2 = { b: after.b, turn: us, castle: '', ep: -1 }, i, p;
+  for (i = 0; i < 64 && t !== 'k'; i++) {
+    p = after.b[i];
+    if (!mine(p) || i === m.to || p.toLowerCase() === 'k') continue;
+    var at = axAttackers(before, i, en); if (!at.length) continue;
+    var d0 = axAttackers(before, i, us).length, d1 = axAttackers(after, i, us).length;
+    if (d1 > d0 && d0 < at.length && axAttackers(after, i, en).length && Math.min.apply(null, at.map(function (x) { return AX_VAL[x]; })) >= AX_VAL[p.toLowerCase()]) { add((d0 ? 'Dodatno čuva ' : 'Čuva ') + AX_ACC[p.toLowerCase()] + ' na ' + sqName(i) + ', kojeg protivnik napada.'.replace('kojeg', p.toLowerCase() === 'q' ? 'koju' : 'kojeg')); break; }
+  }
+  // vezivanje
+  if (t === 'b' || t === 'r' || t === 'q') for (var d = 0; d < 8; d++) {
+    var dg = AX_DIRS[d][0] !== 0 && AX_DIRS[d][1] !== 0; if ((t === 'b' && !dg) || (t === 'r' && dg)) continue;
+    var r = (m.to >> 3) + AX_DIRS[d][0], c = f + AX_DIRS[d][1], first = -1, sec = -1;
+    while (r >= 0 && r < 8 && c >= 0 && c < 8) { if (after.b[r * 8 + c]) { if (first < 0) first = r * 8 + c; else { sec = r * 8 + c; break; } } r += AX_DIRS[d][0]; c += AX_DIRS[d][1]; }
+    if (first < 0 || sec < 0 || mine(after.b[first]) || mine(after.b[sec])) continue;
+    var a = after.b[first].toLowerCase(), z = after.b[sec].toLowerCase();
+    if (a === 'p') continue;
+    if (z === 'k') add('Vezuje ' + AX_ACC[a] + ' na ' + sqName(first) + ' za kralja, pa se ' + (a === 'q' ? 'ona' : 'on') + ' ne smije maknuti s te linije.');
+    else if (z === 'q' && t !== 'q' && a !== 'k') add('Vezuje ' + AX_ACC[a] + ' na ' + sqName(first) + ': ako se makne, otvara se napad na damu.');
+  }
+  if (t === 'p') {
+    var rk = +T[1], fl = T[0], up = W ? -8 : 8, hits = [];
+    [-1, 1].forEach(function (dc) { if (f + dc < 0 || f + dc > 7) return; var q = m.to + up + dc, x = after.b[q]; if (x && !mine(x) && x.toLowerCase() === 'p') hits.push(q); });
+    if (hits.length) add('Udara na pješaka ' + sqName(hits[0]) + (fl >= 'c' && fl <= 'f' ? ' i traži otvaranje centra.' : ' i želi otvoriti liniju.'));
+    if (T === 'g3' && own('f1') === 'b') add('Sprema lovca na ' + nm('g2') + ', odakle gleda cijelu dugu dijagonalu.');
+    if (T === 'b3' && own('c1') === 'b') add('Sprema lovca na ' + nm('b2') + ', na dugu dijagonalu.');
+    if (T === 'e3' && own('f1') === 'b') add(own('d4') === 'p' ? 'Čuva pješaka ' + nm('d4') + ' i otvara put lovcu ' + nm('f1') + '.' : 'Otvara put lovcu ' + nm('f1') + '.');
+    if (T === 'd3') { if (own('e4') === 'p') add('Čuva pješaka ' + nm('e4') + (own('c1') === 'b' ? ' i otvara put lovcu ' + nm('c1') + '.' : '.')); else if (own('c1') === 'b') add('Otvara put lovcu ' + nm('c1') + '.'); }
+    if (T === 'c3') { if (own('d4') === 'p') add('Podupire pješaka ' + nm('d4') + '.'); else if (own('d2') === 'p' && own('e4') === 'p') add('Priprema pješaka na ' + nm('d4') + ', da u centru stoje dva pješaka.'); }
+    if (T === 'f3' && own('e4') === 'p') add('Čvrsto čuva pješaka ' + nm('e4') + ' i ne pušta figure na ' + nm('g4') + '.');
+    if (T === 'h3' && opp('g4') !== 'b' && (opp('c8') === 'b' || opp('d7') === 'b' || opp('f6') === 'n')) add('Ne pušta protivnikove figure na ' + nm('g4') + '.');
+    if (T === 'h3' && !out.length && mkRel === 'g1') add('Daje kralju izlaz, da ne dobije mat na zadnjem redu.');
+    if (T === 'a3' && !hits.length && (opp('f8') === 'b' || opp('c6') === 'n' || opp('e7') === 'b')) add('Ne pušta protivnikove figure na ' + nm('b4') + (own('b2') === 'p' ? ' i može pripremiti ' + (W ? 'b4' : '...b5') + '.' : '.'));
+    if (T === 'a4' && opp('b7') === 'p') add('Uzima prostor i otežava protivniku pješaka na ' + nm('b5') + '.');
+    if (T === 'b4' && !out.length) add('Uzima prostor na damskom krilu.');
+    if (T === 'f4' && !out.length) add('Uzima prostor na kraljevu krilu' + (own('e5') === 'p' ? ' i podupire pješaka ' + nm('e5') + '.' : '.'));
+    if ((T === 'h4' || T === 'h5') && opp('g6') === 'p' && (okRel === 'g8' || okRel === 'h8') && !hits.length) add('Kreće prema protivnikovu kralju: cilj je otvoriti h-liniju za topa.');
+    if ((T === 'g4' || T === 'g5') && !out.length && okRel >= 'f' && okRel[1] === '8' && okRel !== 'e8') add('Pješački juriš prema protivnikovu kralju.');
+    if (rk === 5 && !out.length && fl >= 'c' && fl <= 'f') add('Uzima prostor i stišće protivnikove figure.');
+    if (F === 'e2' && T === 'e4' && !hits.length && ply > 1) add('Zauzima centar i otvara put lovcu ' + nm('f1') + ' i dami.');
+    if (F === 'd2' && T === 'd4' && !hits.length && ply > 1) add('Zauzima centar i otvara put lovcu ' + nm('c1') + '.');
+    if (T === 'e6' || T === 'd6') add('Pješak je duboko u protivnikovoj polovici i razdvaja njegove figure.');
+    if (F === 'c2' && T === 'c4' && !out.length) add('Pritišće polje ' + nm('d5') + ' sa strane.');
+  } else if (t === 'n') {
+    if (+T[1] === 5 || +T[1] === 6) {
+      var safe = true; [-1, 1].forEach(function (dc) { var cc = f + dc; if (cc < 0 || cc > 7) return; for (var q = m.to + (W ? -8 : 8) + dc; q >= 0 && q < 64; q += W ? -8 : 8) if (after.b[q] === (W ? 'p' : 'P')) safe = false; });
+      if (safe && axAttackers(after, m.to, us).length) add('Konj ovdje stoji jako: nijedan protivnikov pješak ga ne može otjerati.');
+    }
+    pressure('n');
+    if (T === 'f3' && F === 'g1') add('Gleda prema ' + nm('e5') + ' i ' + nm('d4') + ' i približava rokadu.');
+    if (T === 'c3' && F === 'b1') add('Pojačava kontrolu polja ' + nm('d5') + ' i ' + nm('e4') + '.');
+    if (T === 'd2' && F === 'b1') add(own('c3') === 'p' || own('c2') === 'p' ? 'Na ' + sq + ' ne zatvara put pješaku c.' : 'Odavde može dalje na ' + nm('f3') + ', ' + nm('b3') + ' ili ' + nm('c4') + '.');
+    if (T === 'e2' && F === 'g1') add('Na ' + sq + ' ne smeta pješaku f i može dalje na ' + nm('g3') + ' ili ' + nm('f4') + '.');
+    if (T === 'g3') add('Približava se kraljevu krilu i gleda prema ' + nm('f5') + ' i ' + nm('h5') + '.');
+  } else if (t === 'b') {
+    if (T === 'c4' && opp('f7') === 'p' && !after.b[ix('d5')] && !after.b[ix('e6')]) add('Gleda ravno prema ' + nm('f7') + ', najosjetljivijem polju uz kralja.');
+    if (T === 'b5' && opp('c6') === 'n' && !out.length) add('Pritišće konja ' + nm('c6') + ', koji čuva centar.');
+    if (T === 'g2') add('Na dugoj dijagonali pritišće centar' + (mkRel === 'g1' || mkRel === 'e1' ? ' i čuva kraljevo krilo.' : '.'));
+    if (T === 'b2') add('S duge dijagonale pritišće centar i protivnikovo kraljevo krilo.');
+    if (T === 'd3' && opp('h7') === 'p' && !after.b[ix('e4')] && !after.b[ix('f5')] && !after.b[ix('g6')]) add('Gleda prema ' + nm('h7') + ', gdje se protivnikov kralj obično skriva.');
+    if (T === 'f4' && own('e2') === 'p') add('Izlazi prije pješaka e, da ne ostane zatvoren iza njega.');
+    if (T === 'f4' && own('d4') === 'p' && !out.length) add('Pojačava kontrolu polja ' + nm('e5') + '.');
+    if (T === 'e3' && own('d4')) add('Podupire ' + nm('d4') + ' i otvara put topu prema c-liniji ili d-liniji.');
+    pressure('b');
+    if (T === 'e2' && F === 'f1') add('Skroman, ali siguran razvoj: lovac nikome ne smeta.');
+    if (T === 'd2' && F === 'c1') add('Miran razvoj koji oslobađa prvi red za topove.');
+    if (T === 'e6' || T === 'd7') void 0;
+  } else if (t === 'r') {
+    var en1 = '', ownP = false, enP = false;
+    for (i = 0; i < 8; i++) { p = after.b[i * 8 + f]; if (!p) continue; if (mine(p)) { if (p.toLowerCase() === 'p') ownP = true; } else { if (p.toLowerCase() === 'p') enP = true; if (p.toLowerCase() === 'q' || p.toLowerCase() === 'k') en1 = p.toLowerCase(); } }
+    var L = 'abcdefgh'[f];
+    if (!ownP && !enP) add('Zauzima otvorenu ' + L + '-liniju, najbolje mjesto za topa.');
+    else if (!ownP) add('Pritišće niz poluotvorenu ' + L + '-liniju.');
+    if (en1 && !out.length) add('Staje nasuprot ' + (en1 === 'q' ? 'dami' : 'kralju') + ' na ' + L + '-liniji. Kad se linija otvori, to će smetati.');
+    if (T === 'e1' && own('e4') === 'p') add('Čuva ' + nm('e4') + ' i podupire napredovanje pješaka e.');
+    if (T === 'b1' && own('b2') === 'p') add('Podupire napredovanje pješaka b.');
+    if (T === 'c1' && !out.length) add('Priprema se za otvaranje c-linije.');
+    if (T === 'd1' && !out.length) add('Podupire centar niz d-liniju.');
+  } else if (t === 'q') {
+    if (T === 'd2' && own('e3') === 'b' && (opp('g7') === 'b' || opp('h6') === 'p')) add(opp('g7') === 'b' ? 'S lovcem na ' + nm('e3') + ' sprema ' + (W ? 'Bh6' : '...Bh3') + ' i zamjenu lovca koji čuva kralja.' : 'S lovcem na ' + nm('e3') + ' gleda prema ' + nm('h6') + '.');
+    pressure('q');
+    if (/Q/i.test(after.castle || '') && mkRel === 'e1' && !after.b[ix('b1')] && !after.b[ix('c1')] && !after.b[ix('d1')] && (after.castle.indexOf(W ? 'Q' : 'q') >= 0)) add('Oslobađa mjesto za dugu rokadu.');
+    if (+T[1] === 2 && mkRel === 'g1' && !after.b[ix('b1')] && !after.b[ix('c1')] && !after.b[ix('d1')] && !after.b[ix('e1')]) add('Povezuje topove, koji se sad međusobno čuvaju.');
+    if (T === 'c2' && !out.length) add('Pojačava kontrolu polja ' + nm('e4') + '.');
+    if (T === 'e2' && !out.length) add('Stoji mirno iza pješaka i podupire e-liniju.');
+  } else if (t === 'k') {
+    if (T === 'b1' && F === 'c1') add('Kralj se miče s c-linije i čuva pješaka ' + nm('a2') + '.');
+    else if (T === 'h1' && F === 'g1') add('Kralj se miče s dijagonale i oslobađa ' + nm('g1') + ' za figure.');
+  }
+  // priprema rokade
+  if ((t === 'n' || t === 'b') && +F[1] === 1 && out.length < 2 && mkRel === 'e1' && (after.castle || '').indexOf(W ? 'K' : 'k') >= 0 && !after.b[ix('f1')] && !after.b[ix('g1')] && !axAttackers(after, ix('f1'), en).length && !axAttackers(after, ix('g1'), en).length && !axAttackers(after, MK, en).length) add('Sad je put za kratku rokadu slobodan.');
+  return out;
+  function pressure(k) {
+    if (out.length > 1) return;
+    pseudo(s2).some(function (x) {
+      if (x.from !== m.to) return false; var tp = after.b[x.to];
+      if (!tp || mine(tp) || tp.toLowerCase() === 'k') return false;
+      var tl = tp.toLowerCase(); if (AX_VAL[tl] > AX_VAL[k] || !axAttackers(after, x.to, en).length) return false; // te napade već opisuje osnovni dio
+      var tn = sqName(x.to), ff = x.to & 7; if (out.some(function (o) { return o.indexOf(tn) >= 0; }) || (tl === 'p' && (ff === 0 || ff === 7))) return false;
+      add('Pritišće ' + AX_ACC[tl] + ' na ' + sqName(x.to) + '.'); return true;
+    });
+  }
+}
+// ručna objašnjenja po poziciji: vrijede i kad se do pozicije dođe drugim redoslijedom
+function axHash(s) { var a = 0xdeadbeef, b = 0x41c6ce57, i, c; for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); }
 function autoExplain(before, m, after, info) {
   try {
     info = info || {};
@@ -3693,7 +3838,9 @@ function autoExplain(before, m, after, info) {
     // 1) mat, rokada, promocija
     if (mate) return 'Mat! Kralj je napadnut i nema kamo pobjeći.';
     if (m.flag === 'K' || m.flag === 'Q') {
-      s.push('Rokada: kralj odlazi na sigurno, a top izlazi iz kuta i ulazi u igru.');
+      var ek = after.b.indexOf(us === 'w' ? 'k' : 'K') & 7;
+      s.push(m.flag === 'K' ? 'Kratka rokada: kralj odlazi na sigurno, a top izlazi iz kuta.' : 'Duga rokada: kralj odlazi na sigurno, a top odmah dolazi na d-liniju.');
+      if ((m.flag === 'Q' && ek >= 6) || (m.flag === 'K' && ek <= 2)) s.push('Kraljevi su sad na suprotnim stranama, pa obje strane mogu jurišati pješacima.');
       if (chk) s.push('Usput daje i šah.');
       return s.slice(0, 2).join(' ');
     }
@@ -3716,6 +3863,14 @@ function autoExplain(before, m, after, info) {
         if (AX_VAL[cap.toLowerCase()] < AX_VAL[t] && cheapest <= AX_VAL[t]) s.push('Pazi, protivnik može uzeti natrag.');
         else if (axAttackers(after, m.to, us).length) s.push('Protivnik može uzeti natrag, ali figura je branjena.');
         else s.push('Protivnik može uzeti natrag.');
+        if (cap.toLowerCase() === 'n' && t === 'b' && theirs.indexOf('p') >= 0) {
+          var dbl = false, pf = m.to & 7; for (var y = 0; y < 8; y++) if (after.b[y * 8 + pf] === (us === 'w' ? 'p' : 'P')) dbl = true;
+          if (dbl) s[s.length - 1] = 'Ako protivnik uzme pješakom, ostaju mu udvojeni pješaci.';
+        }
+      } else if (!recapture && t !== 'k') s.push('Nitko ga ne može uzeti natrag.'.replace('ga', cap.toLowerCase() === 'q' ? 'figuru' : 'ga'));
+      else if (recapture && t === 'p') {
+        var f0 = m.from & 7, f1 = m.to & 7, own0 = false; for (var y2 = 0; y2 < 8; y2++) if (after.b[y2 * 8 + f0] === (us === 'w' ? 'P' : 'p')) own0 = true;
+        s.push((Math.abs(f1 - 3.5) < Math.abs(f0 - 3.5) ? 'Uzima prema centru' : 'Uzima od centra') + (own0 ? '.' : ' i otvara ' + 'abcdefgh'[f0] + '-liniju za topa.'));
       }
       return s.slice(0, 2).join(' ');
     }
@@ -3764,8 +3919,15 @@ function autoExplain(before, m, after, info) {
       var tg = threats[0], tgn = sqName(tg.sq);
       var line = AX_NAME[t] + ' napada ' + axAcc(tg.p) + ' na ' + tgn + '.';
       var freeTg = axAttackers(after, tg.sq, en).length === 0;
-      if (freeTg && tg.p.toLowerCase() !== 'p') line += ' Ta figura nije branjena!';
+      if (freeTg && t !== 'p' && !/[pq]/i.test(tg.p)) line += ' Ta figura nije branjena!';
       s.push(line);
+    }
+    // razlog poteza (provjeren na ploči) ima prednost pred općim opisom
+    var why = axWhy(before, m, after, info), dev = (t === 'n' || t === 'b') && isBack && ply < 24;
+    if (why.length) {
+      if (dev && !s.length) s.push('Razvija ' + AX_ACC[t] + ' na ' + sq + '.');
+      s = s.concat(why);
+      return s.slice(0, dev ? 3 : 2).join(' ');
     }
     // 5) razvoj / pješaci / topovi / povlačenje
     if (t === 'n' || t === 'b') {
@@ -16967,7 +17129,8 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
     l.auto = l.auto || {};
     if (!(i in l.auto)) {
       let t = '';
-      try { t = autoExplain(l.pos[i], l.mv[i], l.pos[i + 1], { ply: i, prev: i ? { move: l.mv[i - 1], pos: l.pos[i - 1] } : null }); } catch (e) { t = ''; }
+      try { t = AX_HAND[axHash(toFen(l.pos[i]).split(' ').slice(0, 4).join(' ') + '|' + l.sans[i])] || ''; } catch (e) { t = ''; }
+      if (!t) try { t = autoExplain(l.pos[i], l.mv[i], l.pos[i + 1], { ply: i, prev: i ? { move: l.mv[i - 1], pos: l.pos[i - 1] } : null }); } catch (e) { t = ''; }
       l.auto[i] = t;
     }
     return l.auto[i];
@@ -18598,7 +18761,7 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
 
   function renderPlay() {
     const c = playCfg(), elo = c.elo, b = botOf(elo), cf = botCfg(elo), st = starsOf(elo);
-    const card = (op) => '<button class="pk' + (op.id === c.op ? ' on' : '') + '" data-op="' + op.id + '" aria-pressed="' + (op.id === c.op) + '"><span class="pk-th">' + lineMini(LINES[op.hero]) + '</span><span class="pk-b"><b>' + esc(op.name) + '</b><span><span class="side ' + op.side + '">' + (op.side === 'w' ? 'Bijeli' : 'Crni') + '</span>' + opLvl(op)[0] + '+ Elo</span><span class="ostyle">' + styleTags(op, 'sm') + '</span></span></button>';
+    const card = (op) => '<button class="pk' + (op.id === c.op ? ' on' : '') + '" data-op="' + op.id + '" aria-pressed="' + (op.id === c.op) + '"><span class="pk-th">' + lineMini(LINES[op.hero]) + '</span><span class="pk-b"><b>' + esc(op.name) + '</b><span><span class="side ' + op.side + '">' + (op.side === 'w' ? 'Bijeli' : 'Crni') + '</span>' + opRange(op) + ' Elo</span><span class="ostyle">' + styleTags(op, 'sm') + '</span></span></button>';
     const ops = OPENINGS.slice().sort((x, y) => opLvl(y)[0] - opLvl(x)[0]);
     const op = OPS[c.op], side = sideOf(op);
     const nx = BOTS.find((x) => starsOf(x[0]) < 3);
@@ -19095,33 +19258,35 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
   }
   // za koju je razinu otvaranje (od najtežeg prema najlakšem)
   const OP_LVL = {
-    najdorf: [1800, 'Vrlo teško', 'Puno teorije, oštre linije i precizan poredak poteza.'],
-    zmaj: [1700, 'Teško', 'Napadi na suprotnim krilima, jedna greška odlučuje.'],
-    kid: [1500, 'Srednje teško', 'Duge strateške ideje i napad na kraljevom krilu.'],
-    'kraljev-gambit': [1200, 'Srednje', 'Oštro i otvoreno, ali s jasnim idejama.'],
-    evans: [1000, 'Lakše', 'Gambit s brzim razvojem i napadom na f7.'],
-    skotski: [800, 'Najlakše', 'Jednostavne ideje, brz razvoj i napad.'],
-    nimzo: [1700, 'Teško', 'Duboke strateške ideje i elastična igra.'],
-    spanjolska: [1600, 'Teško', 'Duga strateška borba i puno teorije.'],
-    engleska: [1500, 'Srednje teško', 'Elastična igra koja traži razumijevanje pozicije.'],
-    pirc: [1500, 'Srednje teško', 'Protunapad na centar u pravom trenutku.'],
-    francuska: [1400, 'Srednje teško', 'Zatvoreni centar i lanci pješaka.'],
-    dg: [1300, 'Srednje', 'Čvrste strukture i jasni planovi u centru.'],
-    slavenska: [1300, 'Srednje', 'Čvrsta obrana s puno mogućnosti.'],
-    becka: [1100, 'Lakše', 'Napad s f4 bez puno teorije.'],
-    caro: [1100, 'Lakše', 'Čvrsta struktura i jasni planovi.'],
-    talijanska: [900, 'Lakše', 'Prirodan razvoj i jasni planovi.'],
-    london: [800, 'Najlakše', 'Isti raspored figura protiv gotovo svega.'],
-    skandinavska: [800, 'Najlakše', 'Malo teorije i jednostavni planovi.'],
-    sveshnikov: [1700, 'Teško', 'Dinamična Sicilijanska s puno konkretnih poteza.'],
-    nizozemska: [1300, 'Srednje', 'Neravnotežne pozicije i napad na kraljevu krilu.'],
-    'smith-morra': [1000, 'Lakše', 'Gambit s brzim razvojem i jasnim napadom.'],
-    reti: [1400, 'Srednje', 'Strateško otvaranje: manje zamki, više planova i manevriranja.'],
-    trompowsky: [1000, 'Lakše', 'Malo teorije, a crni brzo izlazi iz poznatih linija.'],
-    'dva-skakaca': [1100, 'Lakše', 'Aktivna igra, ali treba znati odgovor na 4.Ng5.'],
-    alapin: [900, 'Lakše', 'Jednostavan put protiv Sicilijanske bez teške teorije.']
+    najdorf: [1700, 'Vrlo teško', 'Puno teorije, oštre linije i precizan poredak poteza.', 2400],
+    zmaj: [1600, 'Teško', 'Napadi na suprotnim krilima, jedna greška odlučuje.', 2400],
+    kid: [1400, 'Srednje teško', 'Duge strateške ideje i napad na kraljevom krilu.', 2200],
+    'kraljev-gambit': [1200, 'Srednje', 'Oštro i otvoreno, ali s jasnim idejama.', 1900],
+    evans: [1000, 'Lakše', 'Gambit s brzim razvojem i napadom na f7.', 1700],
+    skotski: [900, 'Lakše', 'Jednostavne ideje, brz razvoj i napad.', 1800],
+    nimzo: [1400, 'Srednje teško', 'Duboke strateške ideje i elastična igra.', 2200],
+    spanjolska: [1500, 'Teško', 'Duga strateška borba i puno teorije.', 2400],
+    engleska: [1200, 'Srednje', 'Elastična igra koja traži razumijevanje pozicije.', 2400],
+    pirc: [1200, 'Srednje', 'Protunapad na centar u pravom trenutku.', 1900],
+    francuska: [1000, 'Lakše', 'Zatvoreni centar i lanci pješaka.', 1900],
+    dg: [1000, 'Lakše', 'Čvrste strukture i jasni planovi u centru.', 2200],
+    slavenska: [1000, 'Lakše', 'Čvrsta obrana s puno mogućnosti.', 1900],
+    becka: [800, 'Najlakše', 'Napad s f4 bez puno teorije.', 1800],
+    caro: [800, 'Najlakše', 'Čvrsta struktura i jasni planovi.', 2000],
+    talijanska: [600, 'Najlakše', 'Prirodan razvoj i jasni planovi.', 1800],
+    london: [500, 'Najlakše', 'Isti raspored figura protiv gotovo svega.', 1400],
+    skandinavska: [500, 'Najlakše', 'Malo teorije i jednostavni planovi.', 1400],
+    sveshnikov: [1700, 'Teško', 'Dinamična Sicilijanska s puno konkretnih poteza.', 2400],
+    nizozemska: [1200, 'Srednje', 'Neravnotežne pozicije i napad na kraljevu krilu.', 2000],
+    'smith-morra': [1100, 'Srednje', 'Gambit s brzim razvojem i jasnim napadom.', 1800],
+    reti: [1200, 'Srednje', 'Strateško otvaranje: manje zamki, više planova i manevriranja.', 2200],
+    trompowsky: [900, 'Lakše', 'Malo teorije, a crni brzo izlazi iz poznatih linija.', 1800],
+    'dva-skakaca': [1200, 'Srednje', 'Aktivna igra, ali treba znati odgovor na 4.Ng5.', 2000],
+    alapin: [900, 'Lakše', 'Jednostavan put protiv Sicilijanske bez teške teorije.', 2000]
   };
-  const opLvl = (op) => OP_LVL[op.id] || [1200, 'Srednje', ''];
+  // raspon (chess.com rapid): sažetak više izvora s preporukama i statistikom po rejtingu
+  const opLvl = (op) => OP_LVL[op.id] || [1200, 'Srednje', '', 2000];
+  const opRange = (op) => { const l = opLvl(op); return l[3] >= 2400 ? l[0] + '+' : l[0] + '\u2013' + l[3]; };
   // stil i opis svakog otvaranja
   const ST_COL = { 'Napadačko': '#c2410c', 'Agresivno': '#be123c', 'Gambit': '#9333ea', 'Oštro': '#dc2626', 'Strateško': '#0369a1', 'Pozicijsko': '#0f766e', 'Obrambeno': '#4d7c0f', 'Čvrsto': '#475569', 'Protunapadačko': '#b45309', 'Elastično': '#7c3aed', 'Klasično': '#a16207', 'Jednostavno': '#15803d' };
   const OP_STYLE = {
@@ -19154,13 +19319,13 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
   const opStyle = (op) => OP_STYLE[op.id] || [[], op.desc];
   const styleTags = (op, cls) => opStyle(op)[0].map((t) => '<span class="stag' + (cls ? ' ' + cls : '') + '" style="--sc:' + (ST_COL[t] || '#64748b') + '">' + t + '</span>').join('');
   function opCard(op) {
-    const s = opStats(op), lv = opLvl(op), t = Math.min(1, (lv[0] - 800) / 1000);
-    return '<a class="ocard" href="#' + op.id + '"><span class="othumb">' + lineMini(LINES[op.hero]) + '</span><span class="obody"><span class="otags"><span class="side ' + op.side + '">' + (op.side === 'w' ? 'Za bijele' : 'Za crne') + '</span><span class="olvl" style="--t:' + t.toFixed(2) + '">' + lv[0] + '+ Elo \u00B7 ' + lv[1] + '</span></span><b>' + esc(op.full) + '</b><span class="omoves">' + esc(op.moves) + '</span><span class="ostyle">' + styleTags(op) + '</span><span class="odesc">' + esc(opStyle(op)[1]) + '</span>' + (goalOf(op) ? '<span class="ogoal"><b>Cilj:</b> ' + esc(goalOf(op).cilj) + '</span>' : '') +
+    const s = opStats(op), lv = opLvl(op), t = Math.min(1, (lv[0] - 500) / 1200);
+    return '<a class="ocard" href="#' + op.id + '"><span class="othumb">' + lineMini(LINES[op.hero]) + '</span><span class="obody"><span class="otags"><span class="side ' + op.side + '">' + (op.side === 'w' ? 'Za bijele' : 'Za crne') + '</span><span class="olvl" style="--t:' + t.toFixed(2) + '">' + opRange(op) + ' Elo \u00B7 ' + lv[1] + '</span></span><b>' + esc(op.full) + '</b><span class="omoves">' + esc(op.moves) + '</span><span class="ostyle">' + styleTags(op) + '</span><span class="odesc">' + esc(opStyle(op)[1]) + '</span>' + (goalOf(op) ? '<span class="ogoal"><b>Cilj:</b> ' + esc(goalOf(op).cilj) + '</span>' : '') +
       '<span class="ometa"><span class="bar"><i style="width:' + (s.learned / s.total * 100) + '%"></i></span><span>' + s.learned + '/' + s.total + ' naučeno' + (s.due ? ' · ' + s.due + ' čeka' : '') + '</span></span></span></a>';
   }
   function renderOpenings() {
     const sec = (side, title, sub) => '<section class="osec"><div class="sec-h"><span class="sking ' + side + '">' + PIECE_SVG[side + 'K'] + '</span><div><h2>' + title + '</h2><p>' + sub + '</p></div></div><div class="ogrid">' + OPENINGS.filter((o) => o.side === side).sort((a, b) => opLvl(b)[0] - opLvl(a)[0]).map(opCard).join('') + '</div></section>';
-    $('#opList').innerHTML = repStrip() + '<div class="ch-row one">' + quizCard() + '</div>' + sec('w', 'Za bijele', 'Agresivna otvaranja u kojima ti diktiraš igru. Poredano od najtežeg prema najlakšem.') + sec('b', 'Za crne', 'Obrane s kojima preuzimaš inicijativu. Poredano od najtežeg prema najlakšem.');
+    $('#opList').innerHTML = repStrip() + '<div class="ch-row one">' + quizCard() + '</div><p class="muted small lvl-n">Raspon Elo je za chess.com i samo je orijentacija: spojio sam preporuke trenera i statistiku partija. „1700+“ znači da vrijedi i na najvišoj razini. Ako ti se neko otvaranje sviđa, slobodno ga igraj i ranije.</p>' + sec('w', 'Za bijele', 'Agresivna otvaranja u kojima ti diktiraš igru. Poredano od najtežeg prema najlakšem.') + sec('b', 'Za crne', 'Obrane s kojima preuzimaš inicijativu. Poredano od najtežeg prema najlakšem.');
     $$('[data-rep]', $('#opList')).forEach((b) => { b.onclick = openRepSheet; });
   }
   function renderPuzzles(focus) {
@@ -19404,7 +19569,7 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
     const draw = () => {
       $('#sheetIn').innerHTML = '<div class="sh-h"><span class="kchip" style="--sc:#0f766e">Repertoar</span><b>Moja otvaranja</b><button class="icon-btn sh-x" data-close aria-label="Zatvori">✕</button></div>' +
         '<p class="muted small">Odaberi jedno otvaranje za bijele i po jedno za crne protiv 1.e4 i 1.d4. Dnevni plan na početnoj tada ti slaže lekcije samo iz tih otvaranja.</p>' +
-        REP_SLOTS.map(([k, name, f]) => '<h4 class="th-h">' + name + '</h4><div class="rep-ch">' + OPENINGS.filter(f).sort((a, b) => opLvl(a)[0] - opLvl(b)[0]).map((o) => { const on = save.rep && save.rep[k] === o.id, st = opStats(o); return '<button class="rep-o' + (on ? ' on' : '') + '" data-rk="' + k + '" data-ro="' + o.id + '" aria-pressed="' + on + '"><span class="rep-k">' + PIECE_SVG[o.king] + '</span><span><b>' + esc(o.name) + '</b><small>' + opLvl(o)[0] + '+ Elo · ' + st.learned + '/' + st.total + '</small></span></button>'; }).join('') + '</div>').join('') +
+        REP_SLOTS.map(([k, name, f]) => '<h4 class="th-h">' + name + '</h4><div class="rep-ch">' + OPENINGS.filter(f).sort((a, b) => opLvl(a)[0] - opLvl(b)[0]).map((o) => { const on = save.rep && save.rep[k] === o.id, st = opStats(o); return '<button class="rep-o' + (on ? ' on' : '') + '" data-rk="' + k + '" data-ro="' + o.id + '" aria-pressed="' + on + '"><span class="rep-k">' + PIECE_SVG[o.king] + '</span><span><b>' + esc(o.name) + '</b><small>' + opRange(o) + ' Elo · ' + st.learned + '/' + st.total + '</small></span></button>'; }).join('') + '</div>').join('') +
         '<button class="btn pri wide rep-done" data-close>Gotovo</button>';
       $$('[data-ro]', $('#sheetIn')).forEach((b) => {
         b.onclick = () => { save.rep = save.rep || {}; save.rep[b.dataset.rk] = save.rep[b.dataset.rk] === b.dataset.ro ? null : b.dataset.ro; save.plan = null; persist(); draw(); };
@@ -20008,7 +20173,7 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
     AN.tk++;
     const h = id ? histOf(id) : null;
     $('#v-analysis').classList.toggle('an-game', !!h);
-    if (!h) { if (id === 'chesscom') ccOpen(); else if (id === 'ccduboka') dpOpen(); else renderHistList(); return; }
+    if (!h) { if (id === 'chesscom') ccOpen(); else if (id === 'ccduboka') dpOpen(); else if (id === 'teorija') thOpen(); else renderHistList(); return; }
     if (AN.h !== h) { AN.vr = null; AN.retry = -1; AN.cmKey = ''; }
     AN.h = h; AN.P = gamePos(h); AN.cl = [];
     AN.ply = Math.min(AN.ply && AN.lastId === h.id ? AN.ply : 0, AN.P.pos.length - 1); AN.lastId = h.id;
@@ -22141,7 +22306,7 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
   function ccPaint() {
     if (!ccHere() || !$('#ccRoot')) return;
     const a = $('#ccAcc'), l = $('#ccList'), sv = $('#ccSaved');
-    const dz = $('#ccDeep'); if (dz) dz.innerHTML = ccUser() ? '<a class="dp-cta" href="#ccduboka"><span><b>Dubinska analiza računa</b><small>Stil igre, stvarna razina, točnost, greške i plan treninga</small></span><span>▶</span></a>' : '';
+    const dz = $('#ccDeep'); if (dz) dz.innerHTML = ccUser() ? '<a class="dp-cta" href="#ccduboka"><span><b>Dubinska analiza računa</b><small>Stil igre, stvarna razina, točnost, greške i plan treninga</small></span><span>▶</span></a><a class="dp-cta th" href="#teorija"><span><b>Gdje izlaziš iz teorije</b><small>U kojem potezu griješiš u otvaranju i koju liniju naučiti</small></span><span>▶</span></a>' : '';
     const ha = ccAccHtml();
     if (a.dataset.html !== ha) {
       const inp = $('#ccUser'), val = inp ? inp.value : null, foc = inp && document.activeElement === inp;
@@ -22647,7 +22812,7 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
       '<div class="dp-tcs">' + tcs.map((k) => { const t = S.tc[k]; return '<div><b>' + esc(CCM_TC[k] || k) + '</b><span>' + (t.rat || '–') + '</span><small>' + t.n + ' partija · ' + dpPct(t.w, t.n) + ' % pobjeda</small></div>'; }).join('') + '</div></section>' +
       '<section class="st-card"><h2>Stil igre: ' + sty[0] + '</h2><div class="dp-sty"><span>Strateški</span><div class="dp-scale"><i style="left:' + S.att + '%"></i></div><span>Napadački</span></div><p>' + sty[1] + '</p>' +
       '<div class="dp-why">' + why.map((w) => '<div><span>' + w[0] + '</span><b>' + w[1] + '</b></div>').join('') + '</div></section>' +
-      '<section class="st-card"><h2>Otvaranja</h2><div class="dp-ops">' + S.ops.slice(0, 10).map((o) => '<div class="dp-op"><span class="dp-side ' + o.s + '">' + (o.s === 'w' ? 'Bijeli' : 'Crni') + '</span><b>' + esc(o.on) + '</b><small>' + o.n + ' partija · ' + o.w + '-' + o.d + '-' + o.l + (o.oa != null ? ' · točnost u otvaranju ' + o.oa + ' %' : '') + '</small><div class="dp-bar sm"><i style="width:' + Math.round(o.sc * 100) + '%;background:' + (o.sc >= 0.55 ? '#16a34a' : o.sc < 0.45 ? '#dc2626' : '#ca8a04') + '"></i></div><em>' + Math.round(o.sc * 100) + ' %</em>' + (o.op ? '<a class="btn sm" href="#' + o.op + '">Vježbaj ▶</a>' : '') + '</div>').join('') + '</div>' +
+      '<section class="st-card"><h2>Otvaranja</h2><a class="btn pri" href="#teorija">Gdje izlaziš iz teorije ▶</a><div class="dp-ops">' + S.ops.slice(0, 10).map((o) => '<div class="dp-op"><span class="dp-side ' + o.s + '">' + (o.s === 'w' ? 'Bijeli' : 'Crni') + '</span><b>' + esc(o.on) + '</b><small>' + o.n + ' partija · ' + o.w + '-' + o.d + '-' + o.l + (o.oa != null ? ' · točnost u otvaranju ' + o.oa + ' %' : '') + '</small><div class="dp-bar sm"><i style="width:' + Math.round(o.sc * 100) + '%;background:' + (o.sc >= 0.55 ? '#16a34a' : o.sc < 0.45 ? '#dc2626' : '#ca8a04') + '"></i></div><em>' + Math.round(o.sc * 100) + ' %</em>' + (o.op ? '<a class="btn sm" href="#' + o.op + '">Vježbaj ▶</a>' : '') + '</div>').join('') + '</div>' +
       (S.bestO ? '<p class="small">Najbolje ti ide <b>' + esc(S.bestO.on) + '</b> (' + Math.round(S.bestO.sc * 100) + ' %)' + (S.worstO && S.worstO !== S.bestO ? ', a najslabije <b>' + esc(S.worstO.on) + '</b> (' + Math.round(S.worstO.sc * 100) + ' %).' : '.') + '</p>' : '') + '</section>' +
       '<section class="st-card"><h2>Faze igre</h2>' + (enough ? ['Otvaranje', 'Sredina igre', 'Završnica'].map((n, i) => dpBarRow(n, S.ph[i] || 0, 100, S.ph[i] != null ? S.ph[i] + ' %' : '–')).join('') + '<p class="muted small">Točnost tvojih poteza u svakoj fazi. Greške: otvaranje ' + S.ec[0] + ', sredina ' + S.ec[1] + ', završnica ' + S.ec[2] + '.</p>' : pend) + '</section>' +
       '<section class="st-card"><h2>Greške i vrijeme</h2>' + (enough ? '<p>Po partiji: <b>' + (S.nn[2] / S.en).toFixed(1) + '</b> grubih grešaka, <b>' + (S.nn[1] / S.en).toFixed(1) + '</b> grešaka i <b>' + (S.nn[0] / S.en).toFixed(1) + '</b> netočnosti.</p>' +
@@ -22739,6 +22904,156 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
     } catch (e) { /* */ }
   }, 5000);
   // =========================================================
+  // Gdje izlaziš iz teorije: tvoje chess.com partije uspoređene s linijama iz trenera
+  // =========================================================
+  const TH = { ix: null, bk: '', st: '', pc: 0, side: '', all: false, n: 10, res: null, ev: {}, tk: 0, evOn: false };
+  const thKey = (s) => axHash(s.b.join(',') + s.turn + s.castle);
+  const thHere = () => view === 'analysis' && /^#teorija$/.test(HASH || '');
+  const thWait = () => new Promise((r) => setTimeout(r, 0));
+  const thEvKey = () => 'sah-teorija-ocjene';
+  // stablo svih linija: pozicija -> koji se potezi u treneru igraju (za ručne linije veća težina)
+  async function thIndex(tk) {
+    if (TH.ix) return TH.ix;
+    const all = [];
+    for (const op of OPENINGS) for (const sy of op.systems) for (const l of sy.lines) all.push([l.sans.map(strip).join(' '), l, op]);
+    all.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    const ix = new Map(), st = [parseFen(START_FEN)], keys = [thKey(st[0])], prev = [];
+    let t0 = performance.now();
+    for (let k = 0; k < all.length; k++) {
+      const [txt, l, op] = all[k], S = txt.split(' ');
+      let c = 0; while (c < S.length && c < prev.length && prev[c] === S[c]) c++;
+      st.length = c + 1; keys.length = c + 1; prev.length = c;
+      for (let i = 0; i < S.length; i++) {
+        if (i >= c) { const m = parseSan(st[i], S[i]); if (!m) break; st.push(apply(st[i], m)); keys.push(thKey(st[i + 1])); prev.push(S[i]); }
+        let N = ix.get(keys[i]); if (!N) ix.set(keys[i], (N = {}));
+        const e = (N[S[i]] = N[S[i]] || { w: { w: 0, b: 0 }, l: { w: null, b: null } }), v = l.gen ? 1 : 6;
+        e.w[op.side] += v;
+        if (!e.l[op.side] || (!l.gen && e.l[op.side][1].gen)) e.l[op.side] = [op, l];
+      }
+      if (performance.now() - t0 > 24) { TH.pc = Math.round((60 * k) / all.length); thProg(); await thWait(); if (tk !== TH.tk) return null; t0 = performance.now(); }
+    }
+    TH.ix = ix;
+    return ix;
+  }
+  async function thRun() {
+    const tk = ++TH.tk;
+    TH.st = 'run'; TH.pc = 0; thPaint();
+    const ix = await thIndex(tk); if (!ix) return;
+    const R = dpRecs().filter((r) => r.mv), D = {}, OPN = {}, memo = new Map(), A = { n: 0, me: 0, opp: 0, end: 0, none: 0, dep: [] };
+    let t0 = performance.now();
+    for (let g = 0; g < R.length; g++) {
+      const r = R[g], S = r.mv.split(' ').slice(0, 40).map(strip);
+      let s = parseFen(START_FEN), k = thKey(s), pre = '', last = null, i = 0, out = '';
+      for (; i < S.length; i++) {
+        const N = ix.get(k);
+        if (!N) { out = 'end'; break; }
+        const e = N[S[i]];
+        if (!e) { out = s.turn === r.s ? 'me' : 'opp'; break; }
+        const L = e.l[r.s] || e.l[r.s === 'w' ? 'b' : 'w']; if (L) last = L;
+        pre += ' ' + S[i];
+        let q = memo.get(pre);
+        if (!q) { const m = parseSan(s, S[i]); if (!m) break; const n = apply(s, m); q = [n, thKey(n)]; memo.set(pre, q); }
+        s = q[0]; k = q[1];
+      }
+      A.n++;
+      if (i < 3 || !last) { A.none++; } else {
+        A[out || 'end']++; A.dep.push(i / 2);
+        const o = (OPN[last[0].id + r.s] = OPN[last[0].id + r.s] || { op: last[0], s: r.s, n: 0, d: 0, me: 0 }); o.n++; o.d += i / 2; if (out === 'me') o.me++;
+        if (out === 'me') {
+          const id = k + '|' + S[i], x = (D[id] = D[id] || { id, k, s: r.s, mv: S[i], i, S: S.slice(0, i), pos: s, n: 0, w: 0, d: 0, l: 0, t: 0, op: last[0] });
+          x.n++; x[r.r === 'w' ? 'w' : r.r === 'd' ? 'd' : 'l']++; if (r.t > x.t) { x.t = r.t; x.url = r.url; }
+        }
+      }
+      if (performance.now() - t0 > 24) { TH.pc = 60 + Math.round((40 * g) / R.length); thProg(); await thWait(); if (tk !== TH.tk) return; t0 = performance.now(); }
+    }
+    const L = Object.values(D);
+    for (const x of L) {
+      const N = ix.get(x.k), own = Object.keys(N).filter((m) => N[m].w[x.s] > 0), use = own.length ? own : Object.keys(N), sd = own.length ? x.s : (x.s === 'w' ? 'b' : 'w');
+      use.sort((a, b) => N[b].w[sd] - N[a].w[sd]);
+      x.rec = use.slice(0, 3); x.ln = N[use[0]].l[sd]; x.own = own.length > 0;
+    }
+    TH.res = { A, L, OPN: Object.values(OPN).sort((a, b) => b.n - a.n) };
+    TH.st = 'ok'; TH.bk = thStamp();
+    thPaint(); thEval(tk);
+  }
+  const thStamp = () => { const R = dpRecs(); return (DP.data ? DP.data.u : '') + '|' + R.length + '|' + (R[0] ? R[0].id : ''); };
+  // koliko potez stvarno gubi (postotak šanse za pobjedu); potez kojeg nema u treneru nije uvijek loš
+  function thLoss(x) { const e = TH.ev[x.id]; return e ? e[0] : null; }
+  const thRank = (x) => { const l = thLoss(x); return x.n * (l == null ? 4 : 0.6 + l); };
+  function thList() { return TH.res.L.filter((x) => (!TH.side || x.s === TH.side) && (TH.all || x.n >= 2)).sort((a, b) => thRank(b) - thRank(a) || b.t - a.t); }
+  async function thEval(tk) {
+    if (TH.evOn) return;
+    TH.evOn = true;
+    try {
+      await sfReady(9000);
+      for (;;) {
+        if (!TH.res || !thHere()) break;
+        const x = TH.res.L.filter((y) => !TH.ev[y.id] && (!TH.side || y.s === TH.side) && (TH.all || y.n >= 2)).sort((a, b) => b.n - a.n || b.t - a.t).slice(0, 1)[0];
+        if (!x || Object.keys(TH.ev).length > 400) break;
+        const m = parseSan(x.pos, x.mv), sg = x.s === 'w' ? 1 : -1;
+        let v = [0, '', 0];
+        if (m) {
+          const a = await evalPosA(x.pos, 300, true, true), b = await evalPosA(apply(x.pos, m), 300, true, true);
+          if (a && b) v = [strip(a.b || '') === x.mv ? 0 : Math.max(0, Math.round((winP(sg * eCp(a.e)) - winP(sg * eCp(b.e))) * 10) / 10), a.b || '', a.sf && b.sf ? 1 : 0];
+        }
+        TH.ev[x.id] = v;
+        try { localStorage.setItem(thEvKey(), JSON.stringify(TH.ev)); } catch (e) { /* */ }
+        thRows(); await new Promise((r) => setTimeout(r, SF.ready ? 0 : 40));
+      }
+    } catch (e) { /* bez ocjena */ }
+    TH.evOn = false;
+    thRows();
+  }
+  function thOpen() {
+    $('#anBack').setAttribute('href', '#chesscom'); $('#anBack').innerHTML = '&larr; Chess.com'; $('#anTitle').innerHTML = '';
+    const u = ccUser(), head = '<div class="page-h"><h1>Gdje izlaziš iz teorije</h1><p>Tvoje partije uspoređene s linijama iz trenera: gdje prvi odigraš potez kojeg nema i što je bolje.</p></div>';
+    if (!u) { $('#anBody').innerHTML = '<div class="ccm">' + head + '<a class="btn pri" href="#chesscom">Poveži chess.com račun ▶</a></div>'; return; }
+    if (!DP.data || DP.data.u !== u.toLowerCase()) { DP.run = false; DP.data = dpLoad(u); dpSyncPz(); TH.res = null; }
+    try { TH.ev = JSON.parse(localStorage.getItem(thEvKey()) || '{}') || {}; } catch (e) { TH.ev = {}; }
+    $('#anBody').innerHTML = '<div class="ccm dp">' + head + '<div id="thBody"></div></div>';
+    if (TH.res && TH.bk === thStamp()) { thPaint(); thEval(TH.tk); return; }
+    if (dpRecs().length) { thRun(); if (DP.st !== 'load' && Date.now() - (DP.data.at || 0) > 600000) dpRefresh().then(() => { if (thHere() && TH.bk && TH.bk !== thStamp()) thRun(); }); return; }
+    TH.st = 'load'; thPaint();
+    const iv = setInterval(() => { if (thHere() && TH.st === 'load') { const e = $('#thMsg'); if (e && DP.mn) e.textContent = 'Mjesec ' + DP.mi + ' od ' + DP.mn; } else clearInterval(iv); }, 300);
+    const wait = DP.st === 'load' ? new Promise((r) => { const w = setInterval(() => { if (DP.st !== 'load') { clearInterval(w); r(); } }, 300); }) : dpRefresh();
+    wait.then(() => { if (!thHere()) return; if (dpRecs().length) thRun(); else { TH.st = 'err'; thPaint(); } });
+  }
+  function thProg() { const b = $('#thBar'); if (b) b.style.width = TH.pc + '%'; }
+  const thMoves = (S, from) => S.map((m, i) => [i, m]).slice(from).map(([i, m], k) => (i % 2 === 0 ? i / 2 + 1 + '.' : k === 0 ? (i - 1) / 2 + 1 + '...' : '') + m).join(' ');
+  function thPaint() {
+    const b = $('#thBody'); if (!b || !thHere()) return;
+    if (TH.st === 'load') { b.innerHTML = '<section class="st-card"><p><b>Učitavam partije s chess.com…</b></p><p class="muted small" id="thMsg">Tražim popis mjeseci</p></section>'; return; }
+    if (TH.st === 'err') { b.innerHTML = '<section class="st-card"><p>' + esc(DP.msg || 'Na ovom računu nema standardnih partija.') + '</p><button class="btn pri" data-th="re">Probaj ponovo</button></section>'; $('[data-th="re"]', b).onclick = thOpen; return; }
+    if (TH.st === 'run' || !TH.res) { b.innerHTML = '<section class="st-card"><p><b>Uspoređujem partije s linijama…</b></p><div class="dp-bar"><i id="thBar" style="width:' + TH.pc + '%"></i></div></section>'; return; }
+    const { A, OPN } = TH.res, known = A.n - A.none, dep = dpAvg(A.dep);
+    b.innerHTML = '<section class="st-card"><h2>Ukratko</h2><div class="dp-big"><div><small>Pratiš teoriju</small><b>' + (dep ? dep.toFixed(1).replace('.', ',') : '–') + '</b><span>poteza u prosjeku</span></div>' +
+      '<div><small>Prvi izađeš ti</small><b>' + dpPct(A.me, known) + ' %</b><span>' + A.me + ' partija</span></div><div><small>Prvi izađe protivnik</small><b>' + dpPct(A.opp, known) + ' %</b><span>' + A.opp + ' partija</span></div></div>' +
+      '<p class="muted small">Pregledano ' + A.n + ' partija. ' + (A.none ? 'U ' + A.none + ' je odigrano otvaranje kojeg još nema u treneru.' : '') + '</p></section>' +
+      '<section class="st-card"><h2>Tvoji izlasci</h2><div class="seg2" role="group" aria-label="Boja">' + [['', 'Sve'], ['w', 'Bijeli'], ['b', 'Crni']].map(([k, n]) => '<button type="button" data-ths="' + k + '" aria-pressed="' + (TH.side === k) + '">' + n + '</button>').join('') + '</div>' +
+      '<label class="thx-ck"><input type="checkbox" id="thAll"' + (TH.all ? ' checked' : '') + '> Pokaži i poteze odigrane samo jednom</label><p class="muted small" id="thEv"></p><div id="thRows"></div></section>' +
+      '<section class="st-card"><h2>Po otvaranjima</h2><div class="dp-why thx-op">' + OPN.slice(0, 12).map((o) => '<a href="#' + o.op.id + '"><span>' + esc(o.op.name) + ' <small>(' + (o.s === 'w' ? 'bijeli' : 'crni') + ', ' + o.n + ')</small></span><b>' + (o.d / o.n).toFixed(1).replace('.', ',') + ' poteza</b></a>').join('') + '</div><p class="muted small">Koliko poteza u prosjeku pratiš linije iz trenera. Dodirni otvaranje da ga vježbaš.</p></section>';
+    $$('[data-ths]', b).forEach((x) => { x.onclick = () => { TH.side = x.dataset.ths; TH.n = 10; $$('[data-ths]', b).forEach((y) => y.setAttribute('aria-pressed', y === x)); thRows(); thEval(TH.tk); }; });
+    $('#thAll').onchange = (e) => { TH.all = e.target.checked; TH.n = 10; thRows(); thEval(TH.tk); };
+    thRows();
+  }
+  function thRows() {
+    const el = $('#thRows'); if (!el || !TH.res || !thHere()) return;
+    const L = thList(), left = L.filter((x) => !TH.ev[x.id]).length, no = $('#thEv');
+    if (no) no.textContent = left && TH.evOn ? 'Motor još provjerava ' + left + ' poteza, pa se redoslijed može promijeniti.' : '';
+    if (!L.length) { el.innerHTML = '<p class="muted">' + (TH.all ? 'Nema takvih partija.' : 'Nijedan potez nisi ponovio dvaput. Uključi i poteze odigrane jednom.') + '</p>'; return; }
+    el.innerHTML = L.slice(0, TH.n).map((x) => {
+      const l = thLoss(x), ev = TH.ev[x.id], lab = (m) => plyLabel(x.i, m), sc = Math.round((100 * (x.w + x.d / 2)) / x.n);
+      const cls = l == null ? 'q' : l < 3 ? 'ok' : l < 8 ? 'mid' : 'bad';
+      const txt = l == null ? 'Provjeravam…' : l < 3 ? 'Dobar potez, samo ga nema u treneru' : l < 8 ? 'Malo slabiji potez' : 'Greška';
+      const best = ev && ev[1] && cls !== 'ok' && x.rec.indexOf(strip(ev[1])) < 0 ? '<small>Motor predlaže ' + esc(lab(ev[1])) + '</small>' : '';
+      const from = Math.max(0, x.i - 6);
+      return '<article class="thx-x ' + cls + '"><div class="thx-mb">' + puzzleMini({ id: 'th' + x.id, fen: toFen(x.pos) }) + '</div><div class="thx-t"><span class="thx-tag">' + txt + '</span><b>' + esc(x.op.name) + '</b><span class="thx-mv">' + (from ? '… ' : '') + esc(thMoves(x.S, from)) + '</span>' +
+        '<p>Ti: <b class="me">' + esc(lab(x.mv)) + '</b> <span class="muted small">' + x.n + (x.n === 1 ? ' put' : ' puta') + ', ' + sc + ' % bodova</span></p><p>' + (x.own ? 'U treneru: ' : 'U linijama: ') + '<b class="rec">' + x.rec.map((m) => esc(lab(m))).join('</b> ili <b class="rec">') + '</b></p>' + best +
+        '<div class="thx-b">' + (x.ln ? '<a class="btn sm' + (cls === 'bad' || cls === 'mid' ? ' pri' : '') + '" href="#' + x.ln[0].id + '/' + x.ln[1].id + '">Nauči liniju ▶</a>' : '') + (x.url ? '<a class="btn sm" href="' + esc(x.url) + '" target="_blank" rel="noopener">Partija ↗</a>' : '') + '</div></div></article>';
+    }).join('') + (L.length > TH.n ? '<button class="btn" type="button" data-thm>Prikaži još (' + (L.length - TH.n) + ')</button>' : '');
+    const mo = $('[data-thm]', el); if (mo) mo.onclick = () => { TH.n += 15; thRows(); };
+  }
+  // =========================================================
   // Popis linija otvaranja (za 100+ linija): sklopivi sustavi, traženje, brojač i "sljedeća nenaučena"
   // =========================================================
   const LL = { op: null, q: '', open: {} };
@@ -22817,7 +23132,7 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
     else if (h === 'skola' || h.indexOf('skola/') === 0) v = 'school';
     else if (h === 'koordinate') v = 'coords';
     else if (h === 'tjedan') v = 'week';
-    else if (h === 'analiza' || h.indexOf('analiza/') === 0 || h === 'chesscom' || h === 'ccduboka') v = 'analysis';
+    else if (h === 'analiza' || h.indexOf('analiza/') === 0 || h === 'chesscom' || h === 'ccduboka' || h === 'teorija') v = 'analysis';
     else if (OPS[h.split('/')[0]]) { const sub = h.split('/')[1]; v = !sub || sub.indexOf('p-') === 0 ? 'map' : 'trainer'; }
     const prev = view; view = v;
     for (const k of ['home', 'open', 'map', 'trainer', 'puzzles', 'puzzle', 'game', 'stats', 'play', 'quiz', 'analysis', 'players', 'drills', 'school', 'coords', 'week']) $('#v-' + k).hidden = k !== v;
@@ -22841,7 +23156,7 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
     else if (v === 'play') renderPlay();
     else if (v === 'stats') renderStats();
     else if (v === 'quiz') renderQuizView();
-    else if (v === 'analysis') openAnalysis(h === 'chesscom' || h === 'ccduboka' ? h : h.split('/')[1] || null);
+    else if (v === 'analysis') openAnalysis(h === 'chesscom' || h === 'ccduboka' || h === 'teorija' ? h : h.split('/')[1] || null);
     else if (v === 'players') renderPlayers();
     else if (v === 'drills') renderDrills();
     else if (v === 'school') renderSchool(h.split('/')[1] || null);
