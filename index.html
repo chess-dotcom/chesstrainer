@@ -18762,7 +18762,7 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
   function renderPlay() {
     const c = playCfg(), elo = c.elo, b = botOf(elo), cf = botCfg(elo), st = starsOf(elo);
     const card = (op) => '<button class="pk' + (op.id === c.op ? ' on' : '') + '" data-op="' + op.id + '" aria-pressed="' + (op.id === c.op) + '"><span class="pk-th">' + lineMini(LINES[op.hero]) + '</span><span class="pk-b"><b>' + esc(op.name) + '</b><span><span class="side ' + op.side + '">' + (op.side === 'w' ? 'Bijeli' : 'Crni') + '</span>' + opRange(op) + ' Elo</span><span class="ostyle">' + styleTags(op, 'sm') + '</span></span></button>';
-    const ops = OPENINGS.slice().sort((x, y) => opLvl(y)[0] - opLvl(x)[0]);
+    const ops = OPENINGS.slice().sort(opSort);
     const op = OPS[c.op], side = sideOf(op);
     const nx = BOTS.find((x) => starsOf(x[0]) < 3);
     const tile = (x) => { const n = starsOf(x[0]); return '<button class="bt t' + tierOf(x[0]) + (x[0] === elo && !c.coach ? ' on' : '') + (n >= 3 ? ' won' : '') + '" data-elo="' + x[0] + '" aria-pressed="' + (x[0] === elo) + '">' + (nx && nx[0] === x[0] ? '<em class="bt-next">Sljedeći</em>' : '') + '<span class="bt-av">' + BOT_ART.svg(x[0], true) + '</span><b>' + esc(x[1]) + '</b><span class="bt-elo">' + x[0] + ' Elo</span>' + starsHtml(n, 'sm') + '</button>'; };
@@ -19286,7 +19286,9 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
   };
   // raspon (chess.com rapid): sažetak više izvora s preporukama i statistikom po rejtingu
   const opLvl = (op) => OP_LVL[op.id] || [1200, 'Srednje', '', 2000];
-  const opRange = (op) => { const l = opLvl(op); return l[3] >= 2400 ? l[0] + '+' : l[0] + '\u2013' + l[3]; };
+  // poredak: po gornjoj granici, pa po donjoj, od najveće do najmanje
+  const opSort = (a, b) => (opLvl(b)[3] - opLvl(a)[3]) || (opLvl(b)[0] - opLvl(a)[0]);
+  const opRange = (op) => { const l = opLvl(op); return l[0] + '\u2013' + l[3] + (l[3] >= 2400 ? '+' : ''); };
   // stil i opis svakog otvaranja
   const ST_COL = { 'Napadačko': '#c2410c', 'Agresivno': '#be123c', 'Gambit': '#9333ea', 'Oštro': '#dc2626', 'Strateško': '#0369a1', 'Pozicijsko': '#0f766e', 'Obrambeno': '#4d7c0f', 'Čvrsto': '#475569', 'Protunapadačko': '#b45309', 'Elastično': '#7c3aed', 'Klasično': '#a16207', 'Jednostavno': '#15803d' };
   const OP_STYLE = {
@@ -19324,8 +19326,8 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
       '<span class="ometa"><span class="bar"><i style="width:' + (s.learned / s.total * 100) + '%"></i></span><span>' + s.learned + '/' + s.total + ' naučeno' + (s.due ? ' · ' + s.due + ' čeka' : '') + '</span></span></span></a>';
   }
   function renderOpenings() {
-    const sec = (side, title, sub) => '<section class="osec"><div class="sec-h"><span class="sking ' + side + '">' + PIECE_SVG[side + 'K'] + '</span><div><h2>' + title + '</h2><p>' + sub + '</p></div></div><div class="ogrid">' + OPENINGS.filter((o) => o.side === side).sort((a, b) => opLvl(b)[0] - opLvl(a)[0]).map(opCard).join('') + '</div></section>';
-    $('#opList').innerHTML = repStrip() + '<div class="ch-row one">' + quizCard() + '</div><p class="muted small lvl-n">Raspon Elo je za chess.com i samo je orijentacija: spojio sam preporuke trenera i statistiku partija. „1700+“ znači da vrijedi i na najvišoj razini. Ako ti se neko otvaranje sviđa, slobodno ga igraj i ranije.</p>' + sec('w', 'Za bijele', 'Agresivna otvaranja u kojima ti diktiraš igru. Poredano od najtežeg prema najlakšem.') + sec('b', 'Za crne', 'Obrane s kojima preuzimaš inicijativu. Poredano od najtežeg prema najlakšem.');
+    const sec = (side, title, sub) => '<section class="osec"><div class="sec-h"><span class="sking ' + side + '">' + PIECE_SVG[side + 'K'] + '</span><div><h2>' + title + '</h2><p>' + sub + '</p></div></div><div class="ogrid">' + OPENINGS.filter((o) => o.side === side).sort(opSort).map(opCard).join('') + '</div></section>';
+    $('#opList').innerHTML = repStrip() + '<div class="ch-row one">' + quizCard() + '</div><p class="muted small lvl-n">Raspon Elo je za chess.com i samo je orijentacija: spojio sam preporuke trenera i statistiku partija. „2400+“ znači da vrijedi i na najvišoj razini. Ako ti se neko otvaranje sviđa, slobodno ga igraj i ranije.</p>' + sec('w', 'Za bijele', 'Agresivna otvaranja u kojima ti diktiraš igru. Poredano po najvišem Elu, od najvećeg do najmanjeg.') + sec('b', 'Za crne', 'Obrane s kojima preuzimaš inicijativu. Poredano po najvišem Elu, od najvećeg do najmanjeg.');
     $$('[data-rep]', $('#opList')).forEach((b) => { b.onclick = openRepSheet; });
   }
   function renderPuzzles(focus) {
@@ -19569,7 +19571,7 @@ const STATS = {"source": "chessiverse.com (Lichess opening explorer, blitz+rapid
     const draw = () => {
       $('#sheetIn').innerHTML = '<div class="sh-h"><span class="kchip" style="--sc:#0f766e">Repertoar</span><b>Moja otvaranja</b><button class="icon-btn sh-x" data-close aria-label="Zatvori">✕</button></div>' +
         '<p class="muted small">Odaberi jedno otvaranje za bijele i po jedno za crne protiv 1.e4 i 1.d4. Dnevni plan na početnoj tada ti slaže lekcije samo iz tih otvaranja.</p>' +
-        REP_SLOTS.map(([k, name, f]) => '<h4 class="th-h">' + name + '</h4><div class="rep-ch">' + OPENINGS.filter(f).sort((a, b) => opLvl(a)[0] - opLvl(b)[0]).map((o) => { const on = save.rep && save.rep[k] === o.id, st = opStats(o); return '<button class="rep-o' + (on ? ' on' : '') + '" data-rk="' + k + '" data-ro="' + o.id + '" aria-pressed="' + on + '"><span class="rep-k">' + PIECE_SVG[o.king] + '</span><span><b>' + esc(o.name) + '</b><small>' + opRange(o) + ' Elo · ' + st.learned + '/' + st.total + '</small></span></button>'; }).join('') + '</div>').join('') +
+        REP_SLOTS.map(([k, name, f]) => '<h4 class="th-h">' + name + '</h4><div class="rep-ch">' + OPENINGS.filter(f).sort(opSort).map((o) => { const on = save.rep && save.rep[k] === o.id, st = opStats(o); return '<button class="rep-o' + (on ? ' on' : '') + '" data-rk="' + k + '" data-ro="' + o.id + '" aria-pressed="' + on + '"><span class="rep-k">' + PIECE_SVG[o.king] + '</span><span><b>' + esc(o.name) + '</b><small>' + opRange(o) + ' Elo · ' + st.learned + '/' + st.total + '</small></span></button>'; }).join('') + '</div>').join('') +
         '<button class="btn pri wide rep-done" data-close>Gotovo</button>';
       $$('[data-ro]', $('#sheetIn')).forEach((b) => {
         b.onclick = () => { save.rep = save.rep || {}; save.rep[b.dataset.rk] = save.rep[b.dataset.rk] === b.dataset.ro ? null : b.dataset.ro; save.plan = null; persist(); draw(); };
