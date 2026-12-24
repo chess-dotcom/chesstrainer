@@ -1,5 +1,5 @@
 import json,re,chess,sys
-from c2 import O
+from c3 import O
 from chk import parse
 N={'P':'p','N':'n'}
 def lab(i): return f'{i//2+1}'+('.' if i%2==0 else '...')
@@ -34,4 +34,4 @@ def conv(o):
 if __name__=='__main__':
     out="// 10 novih otvaranja (glavne linije, ručno)\nvar OPX_LIST = typeof OPX_LIST !== 'undefined' ? OPX_LIST : [];\n"
     for o in O: out+='OPX_LIST.push('+js(conv(o))+');\n'
-    open('op_novih10.js','w').write(out); print('greške',err,len(out), sum(len(s[5]) for o in O for s in o['sys']))
+    open('op_novih10b.js','w').write(out); print('greške',err,len(out), sum(len(s[5]) for o in O for s in o['sys']))

@@ -1,6 +1,6 @@
 import chess,json,re,sys,glob,time
 from collections import defaultdict
-from c2 import O
+from c3 import O
 from chk import parse
 from uci import SF
 PCN={1:'pješak',2:'konj',3:'lovac',4:'top',5:'dama',6:'kralj'}; PCA={1:'pješaka',2:'konja',3:'lovca',4:'topa',5:'damu',6:'kralja'}
@@ -46,7 +46,9 @@ def nat(b,m):
     return -40
 THEME={'kia':{'Bg2':25,'d3':40,'O-O':20,'Nbd2':22,'e4':22},'katalonska':{'Bg2':25,'Nf3':8,'O-O':8},'grandprix':{'Nf3':12,'Bb5':10,'O-O':8},'jobava':{'e3':8,'Nb5':10},
 'grunfeld':{'Bg7':20,'c5':14,'O-O':8},'benko':{'g6':14,'Bg7':14,'d6':8,'O-O':8,'Bxa6':14},'aljehin':{'d6':20},'odbijeni-dg':{'Be7':10,'O-O':8,'Nf6':10},'petrov':{'d5':10,'Be7':8}}
-FLOOR={'danski':-125,'grandprix':-100,'benko':-150,'aljehin':-125,'kia':-95,'grunfeld':-115}
+THEME.update({'colle':{'Bd3':14,'O-O':10,'Nbd2':8,'c4':6},'torre':{'e3':10,'Nbd2':10,'c3':10,'Bd3':8},'philidor':{'Be7':14,'O-O':10,'Nbd7':8,'Nf6':10},'benoni':{'exd5':28,'d6':24,'g6':22,'Bg7':22,'O-O':10},
+'ubrzani-zmaj':{'Bg7':25,'Nf6':12,'O-O':10,'d5':14},'damina-ind':{'Bb7':16,'Be7':8,'O-O':8},'prihvaceni-dg':{'Nf6':8,'e6':10,'c5':12},'lovcevo':{'d3':16,'Nf3':10,'O-O':8},'ponziani':{'d4':22},'skotska':{'Nc3':8,'O-O':8}})
+FLOOR={'benoni':-155,'ubrzani-zmaj':-125,'philidor':-125,'prihvaceni-dg':-115,'ponziani':-105,'danski':-125,'grandprix':-100,'benko':-150,'aljehin':-125,'kia':-95,'grunfeld':-115}
 class G:
     def __init__(s,o):
         s.o=o; s.e=SF(); s.W=o['side']=='w'; s.man=defaultdict(dict); s.mlines=[]
@@ -119,7 +121,7 @@ class G:
                     b=chess.Board()
                     for u in t: b.push_uci(u)
                     if b.is_game_over(): K.append(t); continue
-                    v=s.e.multi(b,1,400000)[0][1]*(1 if s.own(b) else -1)
+                    v=s.e.multi(b,1,600000)[0][1]*(1 if s.own(b) else -1)
                     if v>=FLOOR.get(s.o['id'],-100): K.append(t)
                 L=K
             if len(L)>=target or bud>900: break
