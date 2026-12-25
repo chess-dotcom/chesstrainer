@@ -1,7 +1,7 @@
 // Šahovski trener: rad bez interneta. Stranica se otvara odmah iz spremljene kopije, a nova verzija se skida u pozadini.
-const C = 'sah-v1', FONTS = 'sah-fontovi-v1';
+const C = 'sah-v2', FONTS = 'sah-fontovi-v1';
 const PAGE = new URL('./', self.registration.scope).href;
-const FILES = ['manifest.webmanifest', 'engine/stockfish.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const FILES = ['fonts/sofia-sans-latin-wght-normal.woff2', 'fonts/sofia-sans-latin-ext-wght-normal.woff2', 'fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2', 'fonts/sofia-sans-extra-condensed-latin-ext-wght-normal.woff2', 'manifest.webmanifest', 'engine/stockfish.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const tag = (r) => r.headers.get('etag') || r.headers.get('last-modified') || '';
 
 self.addEventListener('install', (e) => {
