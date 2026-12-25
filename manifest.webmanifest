@@ -7,40 +7,16 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#12204a",
-  "theme_color": "#12204a",
+  "background_color": "#eef0f4",
+  "theme_color": "#d6b483",
   "icons": [
-    {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    {
-      "name": "Zadaci",
-      "url": "./#zadaci"
-    },
-    {
-      "name": "Otvaranja",
-      "url": "./#otvaranja"
-    },
-    {
-      "name": "Igraj",
-      "url": "./#igraj"
-    }
+    { "name": "Zadaci", "url": "./#zadaci" },
+    { "name": "Otvaranja", "url": "./#otvaranja" },
+    { "name": "Igraj", "url": "./#igraj" }
   ]
 }
