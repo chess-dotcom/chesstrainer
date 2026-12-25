@@ -130,3 +130,5 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mg-st.nx { color: #f2c35a; } }
 :root[data-theme="dark"] .mg-st.nx { color: #f2c35a; }
 .of-body .ocard .ogoal { padding-block: 0; border-block: 7px solid var(--surface-2); }
+.hm-more > .hm-tools { flex: 0 0 100%; width: 100%; margin-bottom: 6px; }
+@media (max-width: 640px) { .hm-tools { grid-template-columns: 1fr 1fr; gap: 8px; } .hm-tools .px-tool { padding: 10px; gap: 9px; } .hm-tools .px-tool:last-child { grid-column: 1 / -1; } .hm-tools .px-ti { width: 34px; height: 34px; border-radius: 10px; padding: 3px; } .hm-tools b { font-size: 14px; } .hm-tools small { display: none; } }
